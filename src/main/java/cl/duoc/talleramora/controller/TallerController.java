@@ -55,7 +55,7 @@ public class TallerController {
                 textAltura.setDisable(true);
                 checkBoxPlataforma.setDisable(true);
                 checkBoxesAbierto.setDisable(true);
-            } else if (tipoZapato.equals("Tacon")) {
+            } else {
                 comboBoxtipoZapatilla.setDisable(true);
                 comboBoxPisada.setDisable(true);
 
@@ -63,8 +63,6 @@ public class TallerController {
                 textAltura.setDisable(false);
                 checkBoxPlataforma.setDisable(false);
                 checkBoxesAbierto.setDisable(false);
-            }else {
-                System.err.println("Zapato no valido");
             }
         });
     }
@@ -85,5 +83,32 @@ public class TallerController {
         comboBoxPisada.setValue(null);
     }
 
+    public void agregarZapato(){
+        try {
+            Zapato z;
+            int codigo = Integer.parseInt(textCodigo.getText());
+            int talla = Integer.parseInt(textTalla.getText());
+            LocalDate fechaEntrada = datePickerfechaEntrada.getValue();
+            LocalDate fechaSalida = datePickerfechaSalida.getValue();
+            String tipoDano = comboBoxtipoDano.getValue();
+            String estado = comboBoxEstadao.getValue();
 
+            String tipoZapato = comboBoxtipoZapato.getValue();
+            if("Zapatilla".equals(tipoZapato)){
+                String tipoZapatilla = comboBoxtipoZapatilla.getValue();
+                String pisada = comboBoxPisada.getValue();
+
+            } else if ("Tacon".equals(tipoZapato)) {
+                int cmAltura = Integer.parseInt(textAltura.getText());
+                boolean tienePlataforma = checkBoxPlataforma.isSelected();
+                boolean esAbierto = checkBoxesAbierto.isSelected();
+            }
+            //falta repositorio
+            //if resp
+
+
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }
+    }
 }

@@ -2,7 +2,7 @@ package cl.duoc.talleramora.model;
 
 import java.time.LocalDate;
 
-public class Zapato {
+public abstract class Zapato implements Certificado{
 
     protected int codigo;
     protected int talla;
@@ -89,5 +89,17 @@ public class Zapato {
                 ", tipoDano='" + tipoDano + '\'' +
                 ", estado='" + estado + '\'' +
                 '}';
+    }
+
+    public abstract double getPrecio();
+
+    @Override
+    public String ingresoReparacion() {
+        return "";
+    }
+
+    @Override
+    public String certificadoEntrega() {
+        return "";
     }
 }

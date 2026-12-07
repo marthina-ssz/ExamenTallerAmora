@@ -1,16 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.talleramora.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
-
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="545.0" prefWidth="875.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="209.0" layoutY="26.0" prefHeight="45.0" prefWidth="201.0" text="TALLER AMORA" textAlignment="JUSTIFY" textOverrun="LEADING_ELLIPSIS">
+         <font>
+            <Font name="Avenir Next Bold" size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="labelTalla" layoutX="62.0" layoutY="114.0" text="Talla:" />
+      <Label fx:id="labelfechaEntrada" layoutX="62.0" layoutY="183.0" text="Fecha entrada:" />
+      <Label fx:id="labelfechaSalida" layoutX="62.0" layoutY="240.0" text="Fecha salida:" />
+      <Label fx:id="labelCodigo" layoutX="62.0" layoutY="63.0" prefHeight="17.0" prefWidth="56.0" text="Codigo:" />
+      <Label fx:id="labelcmdeAltura" layoutX="56.0" layoutY="292.0" prefHeight="17.0" prefWidth="93.0" text="cm de altura:" />
+      <ComboBox fx:id="comboBoxtipoDano" layoutX="203.0" layoutY="110.0" prefHeight="26.0" prefWidth="177.0" promptText="Seleccione tipo de daño" />
+      <Button fx:id="buttonAgregar" layoutX="282.0" layoutY="267.0" mnemonicParsing="false" onAction="#agregarZapato" text="Agregar" />
+      <Button fx:id="buttonEliminar" layoutX="237.0" layoutY="187.0" mnemonicParsing="false" onAction="#eliminarZapato" text="Eliminar" />
+      <ComboBox fx:id="comboBoxtipoZapato" layoutX="282.0" layoutY="158.0" prefWidth="150.0" promptText="Tipo de zapato" />
+      <ComboBox fx:id="comboBoxPisada" layoutX="319.0" layoutY="208.0" prefWidth="150.0" promptText="Tipo de pisada" />
+      <ComboBox fx:id="comboBoxtipoZapatilla" layoutX="343.0" layoutY="72.0" prefWidth="150.0" promptText="Tipo de zapatilla" />
+      <ComboBox fx:id="comboBoxEstadao" layoutX="192.0" layoutY="221.0" prefWidth="150.0" promptText="Estado" />
+      <TableView fx:id="tableViewZapato" layoutX="328.0" layoutY="319.0" prefHeight="212.0" prefWidth="524.0">
+        <columns>
+          <TableColumn fx:id="tableColumnCodigo" prefWidth="75.0" text="Codigo" />
+          <TableColumn fx:id="tableColumnCliente" prefWidth="75.0" text="Cliente" />
+            <TableColumn fx:id="tableColumnfechaIngreso" prefWidth="75.0" text="Fecha ingreso" />
+            <TableColumn fx:id="tableColumntipoDano" prefWidth="75.0" text="Tipo daño" />
+            <TableColumn fx:id="tableColumnDetalle" prefWidth="75.0" text="Detalle" />
+            <TableColumn fx:id="tableColumnEstado" prefWidth="75.0" text="Estado" />
+            <TableColumn fx:id="tableColumnPrecio" prefWidth="75.0" text="Precio" />
+        </columns>
+      </TableView>
+      <TextField fx:id="textCodigo" layoutX="123.0" layoutY="60.0" />
+      <TextField fx:id="textTalla" layoutX="103.0" layoutY="131.0" />
+      <TextField fx:id="textAltura" layoutX="143.0" layoutY="297.0" />
+      <DatePicker fx:id="datePickerfechaSalida" layoutX="69.0" layoutY="385.0" />
+      <DatePicker fx:id="datePickerfechaEntrada" layoutX="129.0" layoutY="340.0" />
+      <CheckBox fx:id="checkBoxesAbierto" layoutX="550.0" layoutY="238.0" mnemonicParsing="false" text="Es abierto" />
+      <CheckBox fx:id="checkBoxPlataforma" layoutX="152.0" layoutY="174.0" mnemonicParsing="false" text="Tiene plataforma" />
+      <Button fx:id="buttonModificar" layoutX="493.0" layoutY="162.0" mnemonicParsing="false" onAction="#modificarZapato" text="Modificar" />
+      <Button fx:id="buttonBuscar" layoutX="645.0" layoutY="145.0" mnemonicParsing="false" onAction="#buscarZapato" text="Buscar" />
+   </children>
+</Pane>

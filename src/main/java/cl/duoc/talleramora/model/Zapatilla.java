@@ -38,6 +38,11 @@ public class Zapatilla extends Zapato {
                 ", tipoZapatilla='" + tipoZapatilla + '\'' +
                 '}';
     }
+
+    @Override
+    public double getPrecio() {
+        return 0;
+    }
 }
 
 

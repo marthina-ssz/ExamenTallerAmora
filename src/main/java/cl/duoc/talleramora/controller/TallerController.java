@@ -1,6 +1,7 @@
 package cl.duoc.talleramora.controller;
 
 import cl.duoc.talleramora.model.Zapato;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.time.LocalDate;
@@ -35,4 +36,54 @@ public class TallerController {
     public CheckBox checkBoxPlataforma;
     public Button buttonModificar;
     public Button buttonBuscar;
+
+    @FXML
+    public void initialize(){
+        comboBoxtipoDano.getItems().addAll("Roto", "Desgaste");
+        comboBoxPisada.getItems().addAll("Neutra", "De estabilidad", "Drop bajo");
+        comboBoxtipoZapatilla.getItems().addAll("running", "competicion", "urbana");
+        comboBoxEstadao.getItems().addAll("Recibido", "En reparación", "Listo", "Entregado");
+
+        comboBoxtipoZapato.getItems().addAll("Zapatilla", "Tacon");
+        comboBoxtipoZapato.setOnAction(event -> {
+            String tipoZapato = comboBoxtipoZapato.getValue();
+            if(tipoZapato.equals("Zapatilla")){
+                comboBoxtipoZapatilla.setDisable(false);
+                comboBoxPisada.setDisable(false);
+
+                labelcmdeAltura.setDisable(true);
+                textAltura.setDisable(true);
+                checkBoxPlataforma.setDisable(true);
+                checkBoxesAbierto.setDisable(true);
+            } else if (tipoZapato.equals("Tacon")) {
+                comboBoxtipoZapatilla.setDisable(true);
+                comboBoxPisada.setDisable(true);
+
+                labelcmdeAltura.setDisable(false);
+                textAltura.setDisable(false);
+                checkBoxPlataforma.setDisable(false);
+                checkBoxesAbierto.setDisable(false);
+            }else {
+                System.err.println("Zapato no valido");
+            }
+        });
+    }
+
+    @FXML
+    public void limpiar(){
+        textCodigo.clear();
+        textTalla.clear();
+        datePickerfechaEntrada.setValue(null);
+        datePickerfechaSalida.setValue(null);
+        comboBoxtipoDano.setValue(null);
+        comboBoxEstadao.setValue(null);
+        comboBoxtipoZapato.setValue(null);
+        textAltura.clear();
+        checkBoxPlataforma.setDisable(false);
+        checkBoxesAbierto.setDisable(false);
+        comboBoxtipoZapatilla.setValue(null);
+        comboBoxPisada.setValue(null);
+    }
+
+
 }

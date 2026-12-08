@@ -133,5 +133,16 @@ public class TallerController {
 
     }
 
+    @FXML
+    public void eliminarZapato() {
+        try {
+            if(textCodigo.getText().isBlank())} {
+            textCodigo.setText("Seleccione un zapato para eliminar");
+            return;
+        }
+
+        int
+        }
+
 
     }

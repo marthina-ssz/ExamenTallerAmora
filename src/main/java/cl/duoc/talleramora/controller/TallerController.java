@@ -3,6 +3,7 @@ package cl.duoc.talleramora.controller;
 import cl.duoc.talleramora.model.Zapato;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
@@ -40,7 +41,6 @@ public class TallerController {
     public Button buttonBuscar;
 
 
-
     public void cargarTabla(){
         try{
             tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
@@ -51,17 +51,69 @@ public class TallerController {
             tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
             tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
 
-            ObservableList<Zapato> data = FXCollections.observableArrayList(new Zapato// FALTA REPOSITORIO));
+            ObservableList<Zapato> data = FXCollections.observableArrayList();// FALTA REPOSITORIO));
                     tableViewZapato.setItems(data);
 
-        }catch (Exception ex){
-            mostrarMensaje( ex.getMessage() );
-
+        }catch (Exception ex) {
+            mostrarMensaje(ex.getMessage());
         }
+    }
+    public void mostrarMensaje(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setContentText(mensaje);
+        alerta.show();
+    }
 
-        public void mostrarMensaje(String mensaje){
-            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setContentText(mensaje);
-            alerta.show();
-        }
+    @FXML
+    public void limpiar(){
+        textCodigo.clear();
+        textTalla.clear();
+        textAltura.clear();
+        datePickerfechaEntrada.setValue(null);
+        datePickerfechaSalida.setValue(null);
+        comboBoxtipoDano.setValue(null);
+        comboBoxPisada.setValue(null);
+        comboBoxtipoZapatilla.setValue(null);
+        comboBoxtipoZapato.setValue(null);
+        comboBoxEstadao.setValue(null);
+        checkBoxesAbierto.setDisable(false);
+        checkBoxPlataforma.setDisable(false);
+    }
+
+    @FXML
+    public void initialize(){
+        comboBoxEstadao.getItems().addAll("Recibido", "En reparación", "Listo", "Entregado");
+        comboBoxtipoZapatilla.getItems().addAll("Running", "Competición", "urbana");
+        comboBoxPisada.getItems().addAll("Neutra", "De estabilidad", "Drop bajo");
+        comboBoxtipoDano.getItems().addAll("Roto", "Desagaste");
+
+        comboBoxtipoZapato.getItems().addAll("Zapatilla","Tacon");
+        comboBoxtipoZapato.setOnAction(event -> {
+            String tipoZapato = comboBoxtipoZapato.getValue();
+            if("Zapatilla".equals(tipoZapato)){
+                comboBoxtipoZapatilla.setDisable(false);
+                comboBoxPisada.setDisable(false);
+
+                labelcmdeAltura.setDisable(true);
+                textAltura.setDisable(true);
+                checkBoxPlataforma.setDisable(true);
+                checkBoxesAbierto.setDisable(true);
+            }else {
+                comboBoxtipoZapatilla.setDisable(true);
+                comboBoxPisada.setDisable(true);
+
+                labelcmdeAltura.setDisable(false);
+                textAltura.setDisable(false);
+                checkBoxPlataforma.setDisable(false);
+                checkBoxesAbierto.setDisable(false);
+            }
+        });
+    }
+
+    @FXML
+    public void agregarZapato(){
+
+    }
+
+
 }

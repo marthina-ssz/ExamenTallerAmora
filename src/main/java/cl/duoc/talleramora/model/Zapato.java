@@ -8,19 +8,24 @@ public abstract class Zapato implements Certificado{
     protected int talla;
     protected String color;
     protected LocalDate fechaRecibido;
+    protected LocalDate fechaSalida;
     protected String tipoDano;
     protected String estado;
+    protected Cliente cliente;
 
     public Zapato() {
     }
 
-    public Zapato(int codigo, int talla, String color, LocalDate fechaRecibido, String tipoDano, String estado) {
+    public Zapato(int codigo, int talla, String color, LocalDate fechaRecibido, LocalDate fechaSalida, String tipoDano, String estado, Cliente cliente) {
         this.codigo = codigo;
         setTalla(talla);
         this.color = color;
         this.fechaRecibido = fechaRecibido;
+        this.fechaSalida = fechaSalida;
         this.tipoDano = tipoDano;
         this.estado = estado;
+        this.cliente = cliente;
+
     }
 
     public int getCodigo() {
@@ -77,6 +82,22 @@ public abstract class Zapato implements Certificado{
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public LocalDate getFechaSalida() {
+        return fechaSalida;
+    }
+
+    public void setFechaSalida(LocalDate fechaSalida) {
+        this.fechaSalida = fechaSalida;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 
     @Override

@@ -9,10 +9,10 @@ public class Zapatilla extends Zapato {
     public Zapatilla() {
     }
 
-    public Zapatilla(int codigo, int talla, String color, LocalDate fechaRecibido, String tipoDano, String estado, String tipoPisada, String tipoZapatilla) {
-        super(codigo, talla, color, fechaRecibido, tipoDano, estado);
-        this.tipoPisada = tipoPisada;
-        this.tipoZapatilla = tipoZapatilla;
+    public Zapatilla(int codigo, int talla, String color, LocalDate fechaRecibido, LocalDate fechaSalida, String tipoDano, String estado, Cliente cliente, String tipoZapato, String tipoPisada, String tipoZapatilla) {
+        super(codigo, talla, color, fechaRecibido, fechaSalida, tipoDano, estado, cliente, tipoZapato);
+        setTipoPisada(tipoPisada);
+        setTipoZapatilla(tipoZapatilla);
     }
 
     public String getTipoPisada() {
@@ -20,7 +20,11 @@ public class Zapatilla extends Zapato {
     }
 
     public void setTipoPisada(String tipoPisada) {
-        this.tipoPisada = tipoPisada;
+        if(tipoPisada==null || tipoPisada.isBlank()){
+            throw new IllegalArgumentException("Seleccione un tipo de pisada");
+        }else {
+            this.tipoPisada = tipoPisada;
+        }
     }
 
     public String getTipoZapatilla() {
@@ -28,7 +32,11 @@ public class Zapatilla extends Zapato {
     }
 
     public void setTipoZapatilla(String tipoZapatilla) {
-        this.tipoZapatilla = tipoZapatilla;
+        if(tipoZapatilla==null || tipoZapatilla.isBlank()){
+            throw new IllegalArgumentException("Seleccione el tipo de zapatilla");
+        }else {
+            this.tipoZapatilla = tipoZapatilla;
+        }
     }
 
     @Override
@@ -40,8 +48,22 @@ public class Zapatilla extends Zapato {
     }
 
     @Override
-    public double getPrecio() {
-        return 0;
+    public double calcularPrecioFinal(int cantidadZapatillas) {
+        double precioBase = 30000;
+        double total = precioBase;
+
+        if (cantidadZapatillas >= 3) {
+            total=  precioBase - (precioBase * 0.20);
+        }
+        if(this.getTipoDano().equals("Roto")){
+            total += 5000;
+        }
+        return total;
+    }
+
+    @Override
+    public String getDetalle() {
+        return "Zapatilla | "+tipoZapatilla;
     }
 }
 

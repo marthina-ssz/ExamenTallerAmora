@@ -10,9 +10,9 @@ public class Tacon extends Zapato {
     public Tacon() {
     }
 
-    public Tacon(int codigo, int talla, String color, LocalDate fechaRecibido, String tipoDano, String estado, int cmAltura, boolean plataforma, boolean abierto) {
-        super(codigo, talla, color, fechaRecibido, tipoDano, estado);
-        this.cmAltura = cmAltura;
+    public Tacon(int codigo, int talla, String color, LocalDate fechaRecibido, LocalDate fechaSalida, String tipoDano, String estado, Cliente cliente, String tipoZapato, int cmAltura, boolean plataforma, boolean abierto) {
+        super(codigo, talla, color, fechaRecibido, fechaSalida, tipoDano, estado, cliente, tipoZapato);
+        setCmAltura(cmAltura);
         this.plataforma = plataforma;
         this.abierto = abierto;
     }
@@ -22,7 +22,11 @@ public class Tacon extends Zapato {
     }
 
     public void setCmAltura(int cmAltura) {
-        this.cmAltura = cmAltura;
+        if(cmAltura<0 || cmAltura>40){
+            throw new IllegalArgumentException("Los cm de altura no puede ser negativo");
+        }else {
+            this.cmAltura = cmAltura;
+        }
     }
 
     public boolean isPlataforma() {
@@ -51,7 +55,22 @@ public class Tacon extends Zapato {
     }
 
     @Override
-    public double getPrecio() {
-        return 0;
+    public double calcularPrecioFinal(int cantidadTacones) {
+        double precioBase = 25000;
+        double total = precioBase;
+
+        if (cantidadTacones >= 2) {
+            total=  precioBase - (precioBase * 0.15);
+        }
+
+        if(this.getTipoDano().equals("Roto")){
+            total += 5000;
+        }
+        return total;
+    }
+
+    @Override
+    public String getDetalle() {
+        return "Tacon | "+  cmAltura +"cm";
     }
 }

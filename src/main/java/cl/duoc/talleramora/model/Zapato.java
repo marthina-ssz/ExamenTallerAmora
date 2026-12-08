@@ -11,21 +11,23 @@ public abstract class Zapato implements Certificado{
     protected LocalDate fechaSalida;
     protected String tipoDano;
     protected String estado;
+    protected String tipoZapato;
     protected Cliente cliente;
+    protected double precio;
 
     public Zapato() {
     }
 
-    public Zapato(int codigo, int talla, String color, LocalDate fechaRecibido, LocalDate fechaSalida, String tipoDano, String estado, Cliente cliente) {
-        this.codigo = codigo;
+    public Zapato(int codigo, int talla, String color, LocalDate fechaRecibido, LocalDate fechaSalida, String tipoDano, String estado, Cliente cliente, String tipoZapato) {
+        setCodigo(codigo);
         setTalla(talla);
-        this.color = color;
-        this.fechaRecibido = fechaRecibido;
-        this.fechaSalida = fechaSalida;
+        setColor(color);
+        setFechaRecibido(fechaRecibido);
+        setFechaSalida(fechaSalida);
         this.tipoDano = tipoDano;
         this.estado = estado;
         this.cliente = cliente;
-
+        this.tipoZapato = tipoZapato;
     }
 
     public int getCodigo() {
@@ -33,7 +35,11 @@ public abstract class Zapato implements Certificado{
     }
 
     public void setCodigo(int codigo) {
-        this.codigo = codigo;
+        if(codigo<0){
+            throw new IllegalArgumentException("El codigo no puede ser menor a 0");
+        }else {
+            this.codigo = codigo;
+        }
     }
 
     public int getTalla() {
@@ -53,7 +59,7 @@ public abstract class Zapato implements Certificado{
     }
 
     public void setColor(String color) {
-        if(color==null && color.isBlank()){
+        if(color==null || color.isBlank()){
             throw new IllegalArgumentException("El color no puede quedar nulo ni vacio");
         }else {
             this.color = color;
@@ -65,7 +71,11 @@ public abstract class Zapato implements Certificado{
     }
 
     public void setFechaRecibido(LocalDate fechaRecibido) {
-        this.fechaRecibido = fechaRecibido;
+        if(fechaRecibido==null){
+            throw new IllegalArgumentException("Fecha de ingreso no puede quedar vacía");
+        }else{
+            this.fechaRecibido = fechaRecibido;
+        }
     }
 
     public String getTipoDano() {
@@ -89,7 +99,11 @@ public abstract class Zapato implements Certificado{
     }
 
     public void setFechaSalida(LocalDate fechaSalida) {
-        this.fechaSalida = fechaSalida;
+        if(fechaSalida != null && this.fechaRecibido !=null && fechaSalida.isBefore(this.fechaRecibido)){
+            throw new IllegalArgumentException("La fecha de entrega no puede ser antes que la fecha de ingreso");
+        }else {
+            this.fechaSalida = fechaSalida;
+        }
     }
 
     public Cliente getCliente() {
@@ -98,6 +112,22 @@ public abstract class Zapato implements Certificado{
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
+    }
+
+    public String getTipoZapato() {
+        return tipoZapato;
+    }
+
+    public void setTipoZapato(String tipoZapato) {
+        this.tipoZapato = tipoZapato;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        this.precio = precio;
     }
 
     @Override
@@ -112,15 +142,26 @@ public abstract class Zapato implements Certificado{
                 '}';
     }
 
-    public abstract double getPrecio();
+    public abstract double calcularPrecioFinal(int cantidadParesTipo);
 
     @Override
     public String ingresoReparacion() {
-        return "";
+        return "====Certificado de ingreso====\n" +
+                "rut cliente: " + this.cliente + "\n" +
+                "Tipo de Zapato: "+ this.tipoZapato + "\n" +
+                "Talla: " + this.talla +"\n" +
+                "Fecha de ingreso: " + this.fechaRecibido + "\n" +
+                "Tipo de daño: " + this.tipoDano+"\n";
     }
 
     @Override
     public String certificadoEntrega() {
-        return "";
+        return "====Certificado de entrega====\n" +
+                "Codigo Zapato: "+this.codigo+"\n" +
+                "Rut cliente: "+this.cliente+"\n" +
+                "Tipo de Zapato: "+this.tipoZapato +
+                "Fecha de entrega: "+this.fechaSalida;
     }
+
+    public abstract String getDetalle();
 }

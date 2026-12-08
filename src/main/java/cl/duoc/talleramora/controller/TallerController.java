@@ -1,13 +1,14 @@
 package cl.duoc.talleramora.controller;
 
 import cl.duoc.talleramora.model.Zapato;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
+    import javafx.collections.FXCollections;
+    import javafx.collections.ObservableList;
+    import javafx.fxml.FXML;
+    import javafx.scene.control.*;
+    import javafx.scene.control.cell.PropertyValueFactory;
+    import javafx.scene.layout.Pane;
 
-import java.time.LocalDate;
+    import java.time.LocalDate;
 
 public class TallerController {
     public Label labelTalla;
@@ -40,12 +41,14 @@ public class TallerController {
     public Button buttonModificar;
     public Button buttonBuscar;
 
+    //agregar en la vista tableColumn de fecha salida
+    //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
 
     public void cargarTabla(){
         try{
             tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
             tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
-            tableColumnfechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaIngreso"));
+            tableColumnfechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaRecibido"));
             tableColumntipoDano.setCellValueFactory((new PropertyValueFactory<>("tipoDano")));
             tableColumnDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
             tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
@@ -76,16 +79,17 @@ public class TallerController {
         comboBoxtipoZapatilla.setValue(null);
         comboBoxtipoZapato.setValue(null);
         comboBoxEstadao.setValue(null);
-        checkBoxesAbierto.setDisable(false);
-        checkBoxPlataforma.setDisable(false);
+        checkBoxesAbierto.setSelected(false);
+        checkBoxPlataforma.setSelected(false);
     }
 
     @FXML
     public void initialize(){
+        cargarTabla();
         comboBoxEstadao.getItems().addAll("Recibido", "En reparación", "Listo", "Entregado");
         comboBoxtipoZapatilla.getItems().addAll("Running", "Competición", "urbana");
         comboBoxPisada.getItems().addAll("Neutra", "De estabilidad", "Drop bajo");
-        comboBoxtipoDano.getItems().addAll("Roto", "Desagaste");
+        comboBoxtipoDano.getItems().addAll("Roto", "Desgaste");
 
         comboBoxtipoZapato.getItems().addAll("Zapatilla","Tacon");
         comboBoxtipoZapato.setOnAction(event -> {
@@ -116,4 +120,4 @@ public class TallerController {
     }
 
 
-}
+    }

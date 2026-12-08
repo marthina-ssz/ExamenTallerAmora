@@ -147,7 +147,7 @@ public abstract class Zapato implements Certificado{
     @Override
     public String ingresoReparacion() {
         return "====Certificado de ingreso====\n" +
-                "rut cliente: " + this.cliente + "\n" +
+                "rut cliente: " + this.cliente.getRutCliente() + "\n" +
                 "Tipo de Zapato: "+ this.tipoZapato + "\n" +
                 "Talla: " + this.talla +"\n" +
                 "Fecha de ingreso: " + this.fechaRecibido + "\n" +
@@ -158,7 +158,7 @@ public abstract class Zapato implements Certificado{
     public String certificadoEntrega() {
         return "====Certificado de entrega====\n" +
                 "Codigo Zapato: "+this.codigo+"\n" +
-                "Rut cliente: "+this.cliente+"\n" +
+                "Rut cliente: "+this.cliente.getRutCliente() +"\n" +
                 "Tipo de Zapato: "+this.tipoZapato +
                 "Fecha de entrega: "+this.fechaSalida;
     }

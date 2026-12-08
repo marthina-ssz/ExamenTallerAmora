@@ -40,8 +40,8 @@ public class TallerController {
     public CheckBox checkBoxPlataforma;
     public Button buttonModificar;
     public Button buttonBuscar;
-    public TableColumn tableColumnrutCliente;
-    public TableColumn tableColumnfechaSalida;
+    public TableColumn<Zapato, String> tableColumnrutCliente;
+    public TableColumn<Zapato, LocalDate> tableColumnfechaSalida;
     public Label labeldatosCliente;
     public Label labelprimerApellido;
     public Label labelRut;

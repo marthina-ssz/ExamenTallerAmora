@@ -40,6 +40,19 @@ public class TallerController {
     public CheckBox checkBoxPlataforma;
     public Button buttonModificar;
     public Button buttonBuscar;
+    public TableColumn tableColumnrutCliente;
+    public TableColumn tableColumnfechaSalida;
+    public Label labeldatosCliente;
+    public Label labelprimerApellido;
+    public Label labelRut;
+    public Label labelNombre;
+    public Label labelsegundoApellido;
+    public Label labelTelefono;
+    public TextField textFieldRut;
+    public TextField textFieldnombre;
+    public TextField textFieldprimerApellido;
+    public TextField textFieldsegundoApellido;
+    public TextField textFieldTelefono;
 
     //agregar en la vista tableColumn de fecha salida
     //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
@@ -53,6 +66,7 @@ public class TallerController {
             tableColumnDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
             tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
             tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+
 
             ObservableList<Zapato> data = FXCollections.observableArrayList();// FALTA REPOSITORIO));
                     tableViewZapato.setItems(data);

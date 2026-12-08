@@ -4,44 +4,57 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="labelMensaje" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="545.0" prefWidth="875.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.talleramora.controller.TallerController">
+<Pane " maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="545.0" prefWidth="875.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.talleramora.controller.TallerController">
    <children>
-      <Label layoutX="209.0" layoutY="26.0" prefHeight="45.0" prefWidth="201.0" text="TALLER AMORA" textAlignment="JUSTIFY" textOverrun="LEADING_ELLIPSIS">
+      <Label layoutX="262.0" layoutY="14.0" prefHeight="45.0" prefWidth="201.0" text="TALLER AMORA" textAlignment="JUSTIFY" textOverrun="LEADING_ELLIPSIS">
          <font>
             <Font name="Avenir Next Bold" size="24.0" />
          </font>
       </Label>
-      <Label fx:id="labelTalla" layoutX="62.0" layoutY="114.0" text="Talla:" />
+      <Label fx:id="labelTalla" layoutX="62.0" layoutY="103.0" text="Talla:" />
       <Label fx:id="labelfechaEntrada" layoutX="62.0" layoutY="183.0" text="Fecha entrada:" />
       <Label fx:id="labelfechaSalida" layoutX="62.0" layoutY="240.0" text="Fecha salida:" />
       <Label fx:id="labelCodigo" layoutX="62.0" layoutY="63.0" prefHeight="17.0" prefWidth="56.0" text="Codigo:" />
       <Label fx:id="labelcmdeAltura" layoutX="56.0" layoutY="292.0" prefHeight="17.0" prefWidth="93.0" text="cm de altura:" />
-      <ComboBox fx:id="comboBoxtipoDano" layoutX="203.0" layoutY="110.0" prefHeight="26.0" prefWidth="177.0" promptText="Seleccione tipo de daño" />
+      <ComboBox fx:id="comboBoxtipoDano" layoutX="349.0" layoutY="141.0" prefHeight="26.0" prefWidth="177.0" promptText="Seleccione tipo de daño" />
       <Button fx:id="buttonAgregar" layoutX="282.0" layoutY="267.0" mnemonicParsing="false" onAction="#agregarZapato" text="Agregar" />
       <Button fx:id="buttonEliminar" layoutX="237.0" layoutY="187.0" mnemonicParsing="false" onAction="#eliminarZapato" text="Eliminar" />
       <ComboBox fx:id="comboBoxtipoZapato" layoutX="282.0" layoutY="158.0" prefWidth="150.0" promptText="Tipo de zapato" />
       <ComboBox fx:id="comboBoxPisada" layoutX="319.0" layoutY="208.0" prefWidth="150.0" promptText="Tipo de pisada" />
       <ComboBox fx:id="comboBoxtipoZapatilla" layoutX="343.0" layoutY="72.0" prefWidth="150.0" promptText="Tipo de zapatilla" />
       <ComboBox fx:id="comboBoxEstadao" layoutX="192.0" layoutY="221.0" prefWidth="150.0" promptText="Estado" />
-      <TableView fx:id="tableViewZapato" layoutX="328.0" layoutY="319.0" prefHeight="212.0" prefWidth="524.0">
+      <TableView fx:id="tableViewZapato" layoutX="257.0" layoutY="319.0" prefHeight="212.0" prefWidth="595.0">
         <columns>
           <TableColumn fx:id="tableColumnCodigo" prefWidth="75.0" text="Codigo" />
-          <TableColumn fx:id="tableColumnCliente" prefWidth="75.0" text="Cliente" />
+          <TableColumn fx:id="tableColumnrutCliente" prefWidth="75.0" text="Rut cliente" />
             <TableColumn fx:id="tableColumnfechaIngreso" prefWidth="75.0" text="Fecha ingreso" />
             <TableColumn fx:id="tableColumntipoDano" prefWidth="75.0" text="Tipo daño" />
             <TableColumn fx:id="tableColumnDetalle" prefWidth="75.0" text="Detalle" />
             <TableColumn fx:id="tableColumnEstado" prefWidth="75.0" text="Estado" />
             <TableColumn fx:id="tableColumnPrecio" prefWidth="75.0" text="Precio" />
+            <TableColumn fx:id="tableColumnfechaSalida" prefWidth="75.0" text="Fecha salida " />
         </columns>
       </TableView>
-      <TextField fx:id="textCodigo" layoutX="123.0" layoutY="60.0" />
-      <TextField fx:id="textTalla" layoutX="103.0" layoutY="131.0" />
+      <TextField fx:id="textCodigo" layoutX="112.0" layoutY="59.0" />
+      <TextField fx:id="textTalla" layoutX="103.0" layoutY="101.0" />
       <TextField fx:id="textAltura" layoutX="143.0" layoutY="297.0" />
-      <DatePicker fx:id="datePickerfechaSalida" layoutX="69.0" layoutY="385.0" />
-      <DatePicker fx:id="datePickerfechaEntrada" layoutX="129.0" layoutY="340.0" />
+      <DatePicker fx:id="datePickerfechaSalida" layoutX="505.0" layoutY="85.0" />
+      <DatePicker fx:id="datePickerfechaEntrada" layoutX="552.0" layoutY="195.0" />
       <CheckBox fx:id="checkBoxesAbierto" layoutX="550.0" layoutY="238.0" mnemonicParsing="false" text="Es abierto" />
       <CheckBox fx:id="checkBoxPlataforma" layoutX="152.0" layoutY="174.0" mnemonicParsing="false" text="Tiene plataforma" />
       <Button fx:id="buttonModificar" layoutX="493.0" layoutY="162.0" mnemonicParsing="false" onAction="#modificarZapato" text="Modificar" />
       <Button fx:id="buttonBuscar" layoutX="645.0" layoutY="145.0" mnemonicParsing="false" onAction="#buscarZapato" text="Buscar" />
+      <Label fx:id="labeldatosCliente" layoutX="55.0" layoutY="137.0" text="Datos cliente" />
+      <Label fx:id="labelRut" layoutX="66.0" layoutY="159.0" prefHeight="17.0" prefWidth="55.0" text="Rut:" />
+      <Label fx:id="labelprimerApellido" layoutX="61.0" layoutY="221.0" text="Primer apellido:" />
+      <Label fx:id="labelNombre" layoutX="61.0" layoutY="200.0" text="Primer nombrre:" />
+      <Label fx:id="labelsegundoApellido" layoutX="46.0" layoutY="272.0" text="Segundo apellido" />
+      <Label fx:id="labelTelefono" layoutX="79.0" layoutY="259.0" text="Telefono:" />
+      <TextField fx:id="textFieldRut" layoutX="38.0" layoutY="352.0" />
+      <TextField fx:id="textFieldnombre" layoutX="32.0" layoutY="400.0" />
+      <TextField fx:id="textFieldprimerApellido" layoutX="24.0" layoutY="443.0" />
+      <TextField fx:id="textFieldTelefono" layoutX="64.0" layoutY="485.0" />
+      <TextField fx:id="textFieldsegundoApellido" layoutX="60.0" layoutY="366.0" />
+      <Label fx:id="labelMensaje" layoutX="168.0" layoutY="146.0" text="Mensaje " />
    </children>
 </Pane>

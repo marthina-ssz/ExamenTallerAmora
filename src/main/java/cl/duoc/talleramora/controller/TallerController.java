@@ -1,7 +1,8 @@
 package cl.duoc.talleramora.controller;
 
 import cl.duoc.talleramora.model.Zapato;
-    import javafx.collections.FXCollections;
+import cl.duoc.talleramora.repository.TallerRepository;
+import javafx.collections.FXCollections;
     import javafx.collections.ObservableList;
     import javafx.fxml.FXML;
     import javafx.scene.control.*;

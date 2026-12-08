@@ -41,4 +41,6 @@ public class TallerRepository {
         }return resp;
 
     }
+
+    public boolean eliminarZapato(Zapato) throws SQLException
 }

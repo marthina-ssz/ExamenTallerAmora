@@ -1,5 +1,6 @@
 package cl.duoc.talleramora.model;
 
+import java.sql.Date;
 import java.time.LocalDate;
 
 public abstract class Zapato implements Certificado{
@@ -66,7 +67,7 @@ public abstract class Zapato implements Certificado{
         }
     }
 
-    public LocalDate getFechaRecibido() {
+    public Date getFechaRecibido() {
         return fechaRecibido;
     }
 
@@ -94,7 +95,7 @@ public abstract class Zapato implements Certificado{
         this.estado = estado;
     }
 
-    public LocalDate getFechaSalida() {
+    public Date getFechaSalida() {
         return fechaSalida;
     }
 

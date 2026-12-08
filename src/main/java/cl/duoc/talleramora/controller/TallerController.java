@@ -1,7 +1,10 @@
 package cl.duoc.talleramora.controller;
 
 import cl.duoc.talleramora.model.Zapato;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
 
@@ -35,4 +38,30 @@ public class TallerController {
     public CheckBox checkBoxPlataforma;
     public Button buttonModificar;
     public Button buttonBuscar;
+
+
+    public void cargarTabla(){
+        try{
+            tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+            tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
+            tableColumnfechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaIngreso"));
+            tableColumntipoDano.setCellValueFactory((new PropertyValueFactory<>("tipoDano")));
+            tableColumnDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
+            tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+            tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+
+            ObservableList<Zapato>data = FXCollections.observableArrayList(new Zapato// FALTA REPOSITORIO));
+            tableViewZapato.setItems(data);
+
+        }catch (Exception ex){
+            mostrarMensaje( ex.getMessage() );
+
+        }
+
+    public void mostrarMensaje(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setContentText(mensaje);
+        alerta.show();
+    }
+
 }

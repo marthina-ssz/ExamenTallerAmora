@@ -1,5 +1,7 @@
 package cl.duoc.talleramora.controller;
 
+import cl.duoc.talleramora.model.Tacon;
+import cl.duoc.talleramora.model.Zapatilla;
 import cl.duoc.talleramora.model.Zapato;
 import cl.duoc.talleramora.repository.TallerRepository;
 import javafx.collections.FXCollections;
@@ -167,3 +169,35 @@ public class TallerController {
         }
 
     }
+
+    @FXML
+    public void buscarZapato(){
+        if (textFieldBuscarZapato.getText().isBlank()){
+            labelMensaje.setText("Ingrese un codigo para buscar");
+            return;
+        }
+    }
+    String codigo = textFieldBuscarZapato.getText().trim();
+    try {
+        Zapato z = new TallerRepository().obtenerZapato(codigo);
+        if(z==null){
+            mostrarMensaje("Codigo no existe");
+            return;
+        }
+        textCodigo.setText( z.getCodigo()+"");
+        textTalla.setText( z.getTalla()+"" );
+        textFieldnombre.setText(z.getCliente().getNombre());
+        textFieldprimerApellido.setText(z.getCliente().getpApellido());
+        textFieldRut.setText(z.getCliente().getRutCliente());
+        textFieldsegundoApellido.setText(z.getCliente().getsApellido());
+        textFieldTelefono.setText(z.getCliente().getTelefono());
+        if (z instanceof Tacon tacon){
+            comboBoxtipoZapato.setValue("TACON");
+            textAltura.setText(tacon.getCmAltura()+"");
+            checkBoxesAbierto.setSelected(tacon.isAbierto());
+            checkBoxPlataforma.setSelected(tacon.isPlataforma());
+        }else if (z instanceof Zapatilla zapatilla)
+
+
+
+

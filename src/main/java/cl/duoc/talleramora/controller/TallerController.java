@@ -53,6 +53,7 @@ public class TallerController {
     public TextField textFieldprimerApellido;
     public TextField textFieldsegundoApellido;
     public TextField textFieldTelefono;
+    public Label labelMensaje;
 
     //agregar en la vista tableColumn de fecha salida
     //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
@@ -136,13 +137,32 @@ public class TallerController {
     @FXML
     public void eliminarZapato() {
         try {
-            if(textCodigo.getText().isBlank())} {
-            textCodigo.setText("Seleccione un zapato para eliminar");
-            return;
-        }
+            if (textCodigo.getText().isBlank()) {
+                labelMensaje.setText("Seleccione un zapato para eliminar");
+                return;
+            }
 
-        int
-        }
+            int Codigo = tableViewZapato.getSelectionModel().getSelectedItem().getCodigo();
 
+            if (Codigo <= 0) {
+                labelMensaje.setText("Codigo no válido");
+                return;
+
+            }
+
+            boolean resp = new TallerRepository().eliminarZapato(Zapato);
+            if (resp) {
+                mostrarMensaje("ZAPATO ELIMINADO");
+                limpiar();
+                cargarTabla();
+            } else {
+                mostrarMensaje("ZAPATO NO ELIMINADO");
+            }
+
+        } catch (NumberFormatException e){
+            labelMensaje.setText("Codigo no válido");
+        } catch (Exception exception){
+            labelMensaje.setText(exception.getMessage());
+        }
 
     }

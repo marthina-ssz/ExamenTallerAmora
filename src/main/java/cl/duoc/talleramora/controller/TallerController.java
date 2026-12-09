@@ -175,28 +175,35 @@ public class TallerController {
         if (textFieldBuscarZapato.getText().isBlank()){
             labelMensaje.setText("Ingrese un codigo para buscar");
             return;
+
         }
-    }
-    String codigo = textFieldBuscarZapato.getText().trim();
-    try {
-        Zapato z = new TallerRepository().obtenerZapato(codigo);
-        if(z==null){
-            mostrarMensaje("Codigo no existe");
-            return;
+        String codigo = textFieldBuscarZapato.getText().trim();
+        try {
+            Zapato z = new TallerRepository().obtenerZapato(codigo);
+            if (z == null) {
+                mostrarMensaje("Codigo no existe");
+                return;
+            }
+            textCodigo.setText(z.getCodigo() + "");
+            textTalla.setText(z.getTalla() + "");
+            textFieldnombre.setText(z.getCliente().getNombre());
+            textFieldprimerApellido.setText(z.getCliente().getpApellido());
+            textFieldRut.setText(z.getCliente().getRutCliente());
+            textFieldsegundoApellido.setText(z.getCliente().getsApellido());
+            textFieldTelefono.setText(z.getCliente().getTelefono());
+            if (z instanceof Tacon tacon) {
+                comboBoxtipoZapato.setValue("TACON");
+                textAltura.setText(tacon.getCmAltura() + "");
+                checkBoxesAbierto.setSelected(tacon.isAbierto());
+                checkBoxPlataforma.setSelected(tacon.isPlataforma());
+            } else if (z instanceof Zapatilla zapatilla) {
+                comboBoxtipoZapatilla.setValue("TIPO ZAPATILLA");
+                comboBoxPisada.setValue("TIPO PISADA");
+
+            }
+        }catch (Exception exception){
+            mostrarMensaje(exception.getMessage() );
         }
-        textCodigo.setText( z.getCodigo()+"");
-        textTalla.setText( z.getTalla()+"" );
-        textFieldnombre.setText(z.getCliente().getNombre());
-        textFieldprimerApellido.setText(z.getCliente().getpApellido());
-        textFieldRut.setText(z.getCliente().getRutCliente());
-        textFieldsegundoApellido.setText(z.getCliente().getsApellido());
-        textFieldTelefono.setText(z.getCliente().getTelefono());
-        if (z instanceof Tacon tacon){
-            comboBoxtipoZapato.setValue("TACON");
-            textAltura.setText(tacon.getCmAltura()+"");
-            checkBoxesAbierto.setSelected(tacon.isAbierto());
-            checkBoxPlataforma.setSelected(tacon.isPlataforma());
-        }else if (z instanceof Zapatilla zapatilla)
 
 
 

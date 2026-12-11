@@ -12,6 +12,7 @@ import javafx.collections.FXCollections;
     import javafx.scene.layout.Pane;
 
     import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class TallerController {
     public Label labelTalla;
@@ -58,6 +59,8 @@ public class TallerController {
     public TextField textFieldTelefono;
     public Label labelMensaje;
     public TextField textFieldBuscarZapato;
+    public Label labelColor;
+    public TextField textColor;
 
     //agregar en la vista tableColumn de fecha salida
     //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
@@ -67,13 +70,14 @@ public class TallerController {
             tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
             tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
             tableColumnfechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaRecibido"));
+            tableColumnfechaSalida.setCellValueFactory(new PropertyValueFactory<>("fechaSalida"));
             tableColumntipoDano.setCellValueFactory((new PropertyValueFactory<>("tipoDano")));
             tableColumnDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
             tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
             tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
 
 
-            ObservableList<Zapato> data = FXCollections.observableArrayList();// FALTA REPOSITORIO));
+            ObservableList<Zapato> data = FXCollections.observableArrayList();
             tableViewZapato.setItems(data);
 
         } catch (Exception ex) {
@@ -174,39 +178,59 @@ public class TallerController {
 
     @FXML
     public void buscarZapato() {
+        String buscar = textFieldBuscarZapato.getText().trim();
         if (textFieldBuscarZapato.getText().isBlank()) {
-            labelMensaje.setText("Ingrese un codigo para buscar");
+            labelMensaje.setText("Ingrese un codigo o RUT para buscar");
             return;
-
         }
-        int codigo = Integer.parseInt(textFieldBuscarZapato.getText().trim());
-        try {
-            Zapato z = new TallerRepository().obtenerZapato(codigo);
-            if (z == null) {
-                mostrarMensaje("Codigo no existe");
-                return;
-            }
-            textCodigo.setText(z.getCodigo() + "");
-            textTalla.setText(z.getTalla() + "");
-            textFieldnombre.setText(z.getCliente().getNombre());
-            textFieldprimerApellido.setText(z.getCliente().getpApellido());
-            textFieldRut.setText(z.getCliente().getRutCliente());
-            textFieldsegundoApellido.setText(z.getCliente().getsApellido());
-            textFieldTelefono.setText(String.valueOf(z.getCliente().getTelefono()));
-            if (z instanceof Tacon tacon) {
-                comboBoxtipoZapato.setValue("TACON");
-                textAltura.setText(tacon.getCmAltura() + "");
-                checkBoxesAbierto.setSelected(tacon.isAbierto());
-                checkBoxPlataforma.setSelected(tacon.isPlataforma());
-            } else if (z instanceof Zapatilla zapatilla) {
-                comboBoxtipoZapatilla.setValue("TIPO ZAPATILLA");
-                comboBoxPisada.setValue("TIPO PISADA");
 
+        try {
+            if (buscar.contains("-")) {
+                ArrayList<Zapato> lista = new TallerRepository().obtenerZapatos(buscar);
+                if (lista.isEmpty()) {
+                    mostrarMensaje("No se encontraron zapatos de ese RUT");
+                    return;
+                }
+                tableViewZapato.setItems(FXCollections.observableArrayList(lista));
+            } else {
+                int codigo = Integer.parseInt(buscar);
+                Zapato z = new TallerRepository().obtenerZapato(codigo);
+                if (z == null) {
+                    mostrarMensaje("El codigo no existe");
+                    return;
+                }
+
+                textCodigo.setText(z.getCodigo() + "");
+                textTalla.setText(z.getTalla() + "");
+                textColor.setText(z.getColor());
+                datePickerfechaEntrada.setValue(z.getFechaRecibido().toLocalDate());
+                datePickerfechaSalida.setValue(z.getFechaSalida() != null ? z.getFechaSalida().toLocalDate() : null);
+                comboBoxtipoDano.setValue(z.getTipoDano());
+                comboBoxEstadao.setValue(z.getEstado());
+
+                textFieldnombre.setText(z.getCliente().getNombre());
+                textFieldprimerApellido.setText(z.getCliente().getpApellido());
+                textFieldRut.setText(z.getCliente().getRutCliente());
+                textFieldsegundoApellido.setText(z.getCliente().getsApellido());
+                textFieldTelefono.setText(String.valueOf(z.getCliente().getTelefono()));
+                if (z instanceof Tacon tacon) {
+                    comboBoxtipoZapato.setValue("Tacon");
+                    textAltura.setText(tacon.getCmAltura() + "");
+                    checkBoxesAbierto.setSelected(tacon.isAbierto());
+                    checkBoxPlataforma.setSelected(tacon.isPlataforma());
+                } else if (z instanceof Zapatilla zapatilla) {
+                    comboBoxtipoZapato.setValue("Zapatilla");
+                    comboBoxtipoZapatilla.setValue(zapatilla.getTipoZapatilla());
+                    comboBoxPisada.setValue(zapatilla.getTipoPisada());
+
+                }
             }
         } catch (Exception exception) {
             mostrarMensaje(exception.getMessage());
         }
+    }
 
+    public void modificarZapato(){
 
     }
 }

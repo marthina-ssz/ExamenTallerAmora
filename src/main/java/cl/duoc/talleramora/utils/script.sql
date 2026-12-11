@@ -5,7 +5,7 @@ USE taller_amora;
 CREATE TABLE taller_amora.cliente(
 
     rut_cliente VARCHAR(13) NOT NULL,
-    p_nombre VARCHAR(50) NOT NULL,
+    nombre VARCHAR(50) NOT NULL,
     p_apellido VARCHAR(50) NOT NULL,
     s_apellido VARCHAR(50) NOT NULL,
     telefono INT NOT NULL,

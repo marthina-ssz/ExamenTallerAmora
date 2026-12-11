@@ -68,7 +68,7 @@ public abstract class Zapato implements Certificado{
     }
 
     public Date getFechaRecibido() {
-        return fechaRecibido;
+        return (fechaRecibido != null) ? Date.valueOf(fechaRecibido) : null;
     }
 
     public void setFechaRecibido(LocalDate fechaRecibido) {
@@ -96,7 +96,7 @@ public abstract class Zapato implements Certificado{
     }
 
     public Date getFechaSalida() {
-        return fechaSalida;
+        return (fechaSalida != null) ? Date.valueOf(fechaSalida) : null;
     }
 
     public void setFechaSalida(LocalDate fechaSalida) {

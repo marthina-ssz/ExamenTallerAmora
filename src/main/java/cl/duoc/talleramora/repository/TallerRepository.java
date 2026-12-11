@@ -272,4 +272,45 @@ public class TallerRepository {
             coneLocal.close();
         }return z;
     }
+
+    public int zapatosDueño (String rutCliente) throws SQLException{
+        int total = 0;
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "SELECT COUNT(*) FROM zapato WHERE rut_cliente =? AND estado!='Entregado'";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ps.setString(1, rutCliente);
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()){
+                total = rs.getInt(1);
+            }
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }finally {
+            coneLocal.close();
+        }
+        return total;
+    }
+
+    public int zapatosSinEntregar(String tipoZapato) throws SQLException{
+        int total=0;
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql ="SELECT COUNT(*) FROM zapato WHERE tipo_zapato=? AND estado!='Entregado'";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ps.setString(1, tipoZapato);
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()){
+                total = rs.getInt(1);
+            }
+
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }finally {
+            coneLocal.close();
+        }
+        return total;
+    }
 }

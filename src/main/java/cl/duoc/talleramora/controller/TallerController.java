@@ -230,7 +230,18 @@ public class TallerController {
         }
     }
 
+    @FXML
     public void modificarZapato(){
+        try {
+            if (textCodigo.getText().isBlank() || textTalla.getText() == null || textTalla.getText().isBlank()) {
+                labelMensaje.setText("Complete los campos");
+                return;
+            }
+            int Codigo = Integer.parseInt(textCodigo.getText());
+            String
+            }
+
+
 
     }
 }

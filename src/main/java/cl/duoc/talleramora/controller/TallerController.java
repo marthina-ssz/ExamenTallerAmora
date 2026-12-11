@@ -57,12 +57,13 @@ public class TallerController {
     public TextField textFieldsegundoApellido;
     public TextField textFieldTelefono;
     public Label labelMensaje;
+    public TextField textFieldBuscarZapato;
 
     //agregar en la vista tableColumn de fecha salida
     //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
 
-    public void cargarTabla(){
-        try{
+    public void cargarTabla() {
+        try {
             tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
             tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
             tableColumnfechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaRecibido"));
@@ -73,20 +74,21 @@ public class TallerController {
 
 
             ObservableList<Zapato> data = FXCollections.observableArrayList();// FALTA REPOSITORIO));
-                    tableViewZapato.setItems(data);
+            tableViewZapato.setItems(data);
 
-        }catch (Exception ex) {
+        } catch (Exception ex) {
             mostrarMensaje(ex.getMessage());
         }
     }
-    public void mostrarMensaje(String mensaje){
+
+    public void mostrarMensaje(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setContentText(mensaje);
         alerta.show();
     }
 
     @FXML
-    public void limpiar(){
+    public void limpiar() {
         textCodigo.clear();
         textTalla.clear();
         textAltura.clear();
@@ -102,17 +104,17 @@ public class TallerController {
     }
 
     @FXML
-    public void initialize(){
+    public void initialize() {
         cargarTabla();
         comboBoxEstadao.getItems().addAll("Recibido", "En reparación", "Listo", "Entregado");
         comboBoxtipoZapatilla.getItems().addAll("Running", "Competición", "urbana");
         comboBoxPisada.getItems().addAll("Neutra", "De estabilidad", "Drop bajo");
         comboBoxtipoDano.getItems().addAll("Roto", "Desgaste");
 
-        comboBoxtipoZapato.getItems().addAll("Zapatilla","Tacon");
+        comboBoxtipoZapato.getItems().addAll("Zapatilla", "Tacon");
         comboBoxtipoZapato.setOnAction(event -> {
             String tipoZapato = comboBoxtipoZapato.getValue();
-            if("Zapatilla".equals(tipoZapato)){
+            if ("Zapatilla".equals(tipoZapato)) {
                 comboBoxtipoZapatilla.setDisable(false);
                 comboBoxPisada.setDisable(false);
 
@@ -120,7 +122,7 @@ public class TallerController {
                 textAltura.setDisable(true);
                 checkBoxPlataforma.setDisable(true);
                 checkBoxesAbierto.setDisable(true);
-            }else {
+            } else {
                 comboBoxtipoZapatilla.setDisable(true);
                 comboBoxPisada.setDisable(true);
 
@@ -133,7 +135,7 @@ public class TallerController {
     }
 
     @FXML
-    public void agregarZapato(){
+    public void agregarZapato() {
 
     }
 
@@ -145,15 +147,15 @@ public class TallerController {
                 return;
             }
 
-            int Codigo = tableViewZapato.getSelectionModel().getSelectedItem().getCodigo();
+            int codigo = tableViewZapato.getSelectionModel().getSelectedItem().getCodigo();
 
-            if (Codigo <= 0) {
+            if (codigo <= 0) {
                 labelMensaje.setText("Codigo no válido");
                 return;
 
             }
 
-            boolean resp = new TallerRepository().eliminarZapato(Zapato);
+            boolean resp = new TallerRepository().eliminarZapato(codigo);
             if (resp) {
                 mostrarMensaje("ZAPATO ELIMINADO");
                 limpiar();
@@ -162,22 +164,22 @@ public class TallerController {
                 mostrarMensaje("ZAPATO NO ELIMINADO");
             }
 
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             labelMensaje.setText("Codigo no válido");
-        } catch (Exception exception){
+        } catch (Exception exception) {
             labelMensaje.setText(exception.getMessage());
         }
 
     }
 
     @FXML
-    public void buscarZapato(){
-        if (textFieldBuscarZapato.getText().isBlank()){
+    public void buscarZapato() {
+        if (textFieldBuscarZapato.getText().isBlank()) {
             labelMensaje.setText("Ingrese un codigo para buscar");
             return;
 
         }
-        String codigo = textFieldBuscarZapato.getText().trim();
+        int codigo = Integer.parseInt(textFieldBuscarZapato.getText().trim());
         try {
             Zapato z = new TallerRepository().obtenerZapato(codigo);
             if (z == null) {
@@ -190,7 +192,7 @@ public class TallerController {
             textFieldprimerApellido.setText(z.getCliente().getpApellido());
             textFieldRut.setText(z.getCliente().getRutCliente());
             textFieldsegundoApellido.setText(z.getCliente().getsApellido());
-            textFieldTelefono.setText(z.getCliente().getTelefono());
+            textFieldTelefono.setText(String.valueOf(z.getCliente().getTelefono()));
             if (z instanceof Tacon tacon) {
                 comboBoxtipoZapato.setValue("TACON");
                 textAltura.setText(tacon.getCmAltura() + "");
@@ -201,10 +203,10 @@ public class TallerController {
                 comboBoxPisada.setValue("TIPO PISADA");
 
             }
-        }catch (Exception exception){
-            mostrarMensaje(exception.getMessage() );
+        } catch (Exception exception) {
+            mostrarMensaje(exception.getMessage());
         }
 
 
-
-
+    }
+}

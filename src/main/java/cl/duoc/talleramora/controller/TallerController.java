@@ -7,7 +7,8 @@ import cl.duoc.talleramora.repository.TallerRepository;
 import javafx.collections.FXCollections;
     import javafx.collections.ObservableList;
     import javafx.fxml.FXML;
-    import javafx.scene.control.*;
+import javafx.scene.Node;
+import javafx.scene.control.*;
     import javafx.scene.control.cell.PropertyValueFactory;
     import javafx.scene.layout.Pane;
 
@@ -63,8 +64,6 @@ public class TallerController {
     public TextField textColor;
     public Button buttonListarTodo;
 
-    //agregar en la vista tableColumn de fecha salida
-    //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
 
     public void cargarTabla() {
         try {
@@ -111,6 +110,27 @@ public class TallerController {
     @FXML
     public void initialize() {
         cargarTabla();
+
+        tableViewZapato.setRowFactory(tv -> new TableRow<Zapato>() {
+            @Override
+            protected void updateItem(Zapato zapato, boolean empty) {
+                super.updateItem(zapato, empty);
+
+                if(zapato == null || empty || zapato.getEstado() == null ){
+                    setStyle("");
+                } else if (zapato.getEstado().equals("Recibido")) {
+                    setStyle("-fx-background-color: #FFF3CD;");
+                } else if (zapato.getEstado().equals("En reparación")) {
+                    setStyle("-fx-background-color: #CCE5FF;");
+                } else if (zapato.getEstado().equals("Listo")) {
+                    setStyle("-fx-background-color: #D4EDDA;");
+                } else if (zapato.getEstado().equals("Entregado")) {
+                    setStyle("-fx-background-color: #E2E3E5;");
+                } else{
+                    setStyle("");
+                }
+            }
+        });
         comboBoxEstadao.getItems().addAll("Recibido", "En reparación", "Listo", "Entregado");
         comboBoxtipoZapatilla.getItems().addAll("Running", "Competición", "urbana");
         comboBoxPisada.getItems().addAll("Neutra", "De estabilidad", "Drop bajo");
@@ -236,16 +256,15 @@ public class TallerController {
     }
 
     @FXML
-    public void modificarZapato(){
+    public void modificarZapato() {
         try {
-            if (textCodigo.getText().isBlank() || textTalla.getText() == null || textTalla.getText().isBlank()) {
+            if (textCodigo.getText().isBlank() || textTalla.getText() == null || textColor.getText().isBlank()) {
                 labelMensaje.setText("Complete los campos");
                 return;
             }
             int Codigo = Integer.parseInt(textCodigo.getText());
             String
-            }
-
+        }
 
 
     }

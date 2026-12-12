@@ -273,7 +273,7 @@ public class TallerRepository {
         }return z;
     }
 
-    public int zapatosDueño (String rutCliente) throws SQLException{
+    public int zapatosCliente (String rutCliente) throws SQLException{
         int total = 0;
         try {
             coneLocal = new Conexion().getCone();
@@ -312,5 +312,33 @@ public class TallerRepository {
             coneLocal.close();
         }
         return total;
+    }
+
+    public void descuentoCliente(String rutCliente) throws SQLException {
+        ArrayList<Zapato> listaZapatos = obtenerZapatos(rutCliente);
+        int cantSinEntregar = zapatosCliente(rutCliente);
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "UPDATE zapato SET precio=? WHERE codigo=?";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+
+            for (Zapato z : listaZapatos){
+                if(!z.getEstado().equals("Entregado")) {
+                    int precioFinal = (int) z.calcularPrecioFinal(cantSinEntregar);
+                    if (cantSinEntregar >= 3) {
+                        precioFinal = (int) (precioFinal * 0.90);
+                    }
+
+                    ps.setInt(1, precioFinal);
+                    ps.setInt(2, z.getCodigo());
+                    ps.executeUpdate();
+                }
+            }
+
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }finally {
+            coneLocal.close();
+        }
     }
 }

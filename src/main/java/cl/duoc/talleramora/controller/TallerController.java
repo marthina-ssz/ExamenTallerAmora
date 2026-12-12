@@ -77,7 +77,7 @@ public class TallerController {
             tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
 
 
-            ObservableList<Zapato> data = FXCollections.observableArrayList();
+            ObservableList<Zapato> data = FXCollections.observableArrayList(TallerRepository.obtenerZapatos());
             tableViewZapato.setItems(data);
 
         } catch (Exception ex) {

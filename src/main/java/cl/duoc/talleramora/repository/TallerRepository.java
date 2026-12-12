@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 public class TallerRepository {
 
-    private Connection coneLocal;
+    private static Connection coneLocal;
 
     public TallerRepository() {
     }
@@ -151,7 +151,7 @@ public class TallerRepository {
         }return resp;
     }
 
-    public ArrayList<Zapato> obtenerZapatos(String rutCliente) throws SQLException {
+    public static ArrayList<Zapato> obtenerZapatos(String rutCliente) throws SQLException {
         ArrayList<Zapato> zapatos = new ArrayList<>();
         try{
             coneLocal = new Conexion().getCone();
@@ -340,5 +340,65 @@ public class TallerRepository {
         }finally {
             coneLocal.close();
         }
+    }
+
+
+    public static ArrayList<Zapato> obtenerZapatos() throws SQLException {
+        ArrayList<Zapato> zapatos = new ArrayList<>();
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "SELECT * FROM zapato";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Zapato z;
+                int codigo = rs.getInt(1);
+                int talla = rs.getInt(2);
+                String color = rs.getString(3);
+                LocalDate fechaRecibido = rs.getDate(4).toLocalDate();
+                Date sqlSalida = rs.getDate(5);
+                LocalDate fechaEntregado = (sqlSalida != null) ? sqlSalida.toLocalDate() : null;
+                String tipoDano = rs.getString(6);
+                String estado = rs.getString(7);
+                String tipoZapato = rs.getString(8);
+
+                // Traemos al cliente de esa fila (columna 14 es rut_cliente)
+                String rutCliente = rs.getString(14);
+                Cliente cliente = null;
+                String sqlCliente = "SELECT * FROM cliente WHERE rut_cliente=?";
+                PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
+                psCliente.setString(1, rutCliente);
+                ResultSet rsCliente = psCliente.executeQuery();
+                if (rsCliente.next()) {
+                    cliente = new Cliente(
+                            rsCliente.getString(1),
+                            rsCliente.getString(2),
+                            rsCliente.getString(3),
+                            rsCliente.getString(4),
+                            rsCliente.getInt(5)
+                    );
+                }
+
+                if (tipoZapato.equals("Tacon")) {
+                    int cmAltura = rs.getInt(9);
+                    boolean tienePlataforma = rs.getBoolean(10);
+                    boolean esAbierto = rs.getBoolean(11);
+                    z = new Tacon(codigo, talla, color, fechaRecibido, fechaEntregado, tipoDano, estado, cliente, tipoZapato, cmAltura, tienePlataforma, esAbierto);
+                } else {
+                    String tipoZapatilla = rs.getString(12);
+                    String pisada = rs.getString(13);
+                    z = new Zapatilla(codigo, talla, color, fechaRecibido, fechaEntregado, tipoDano, estado, cliente, tipoZapato, pisada, tipoZapatilla);
+                }
+                zapatos.add(z);
+            }
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
+        return zapatos;
     }
 }

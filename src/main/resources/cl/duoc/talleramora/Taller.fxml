@@ -43,52 +43,53 @@
       <DatePicker fx:id="datePickerfechaEntrada" layoutX="319.0" layoutY="135.0" />
       <CheckBox fx:id="checkBoxesAbierto" layoutX="584.0" layoutY="269.0" mnemonicParsing="false" text="Es abierto" />
       <CheckBox fx:id="checkBoxPlataforma" layoutX="584.0" layoutY="239.0" mnemonicParsing="false" text="Tiene plataforma" />
-      <Button fx:id="buttonModificar" layoutX="791.0" layoutY="65.0" mnemonicParsing="false" onAction="#modificarZapato" text="Modificar" />
-      <Button fx:id="buttonBuscar" layoutX="799.0" layoutY="99.0" mnemonicParsing="false" onAction="#buscarZapato" text="Buscar" />
+      <Button fx:id="buttonModificar" layoutX="791.0" layoutY="100.0" mnemonicParsing="false" onAction="#modificarZapato" text="Modificar" />
+      <Button fx:id="buttonBuscar" layoutX="421.0" layoutY="331.0" mnemonicParsing="false" onAction="#buscarZapato" text="Buscar" />
       <Label fx:id="labelMensaje" layoutX="279.0" layoutY="282.0" text="Mensaje " />
-      <TextField fx:id="textFieldBuscarZapato" layoutX="84.0" layoutY="331.0" prefHeight="25.0" prefWidth="308.0" />
+      <TextField fx:id="textFieldBuscarZapato" layoutX="84.0" layoutY="331.0" prefHeight="25.0" prefWidth="308.0" promptText="Ingrese codigo o RUT para buscar" />
       <Label fx:id="labelColor" layoutX="372.0" layoutY="104.0" text="Color" />
       <TextField fx:id="textColor" layoutX="419.0" layoutY="100.0" prefHeight="25.0" prefWidth="55.0" />
       <VBox fx:id="VBox" layoutX="26.0" layoutY="54.0" prefHeight="267.0" prefWidth="185.0" style="-fx-background-color: #F3E7DF; -fx-border-radius: 10;">
          <children>
-            <Label prefHeight="22.0" prefWidth="144.0" text="Datos cliente">
+            <Label fx:id="labeldatosCliente" prefHeight="22.0" prefWidth="144.0" text="Datos cliente">
                <font>
                   <Font name="Avenir Next Bold" size="16.0" />
                </font>
             </Label>
-            <Label prefHeight="19.0" prefWidth="35.0" text="Rut:">
+            <Label fx:id="labelRut" prefHeight="19.0" prefWidth="35.0" text="Rut:">
                <font>
                   <Font name="Avenir Book" size="14.0" />
                </font>
             </Label>
-            <TextField prefHeight="26.0" prefWidth="166.0" />
-            <Label text="Nombre">
+            <TextField fx:id="textFieldRut" prefHeight="26.0" prefWidth="166.0" />
+            <Label fx:id="labelNombre" text="Nombre">
                <font>
                   <Font name="Avenir Book" size="14.0" />
                </font></Label>
-            <TextField />
-            <Label text="Primer apellido:">
+            <TextField fx:id="textFieldnombre" />
+            <Label fx:id="labelprimerApellido" text="Primer apellido:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
-            <Label text="Segundo apellido:">
+            <TextField fx:id="textFieldprimerApellido" />
+            <Label fx:id="labelsegundoApellido" text="Segundo apellido:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
-            <Label text="Telefono:">
+            <TextField fx:id="textFieldsegundoApellido" />
+            <Label fx:id="labelTelefono" text="Telefono:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="textFieldTelefono" />
          </children></VBox>
       <ImageView fitHeight="60.0" fitWidth="81.0" layoutX="449.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@zapato%20logo.png" />
          </image></ImageView>
+      <Button fx:id="buttonListarTodo" layoutX="494.0" layoutY="331.0" mnemonicParsing="false" onAction="#listarTodo" text="Listar todo" />
    </children>
 </Pane>

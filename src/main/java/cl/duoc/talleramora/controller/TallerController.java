@@ -61,6 +61,7 @@ public class TallerController {
     public TextField textFieldBuscarZapato;
     public Label labelColor;
     public TextField textColor;
+    public Button buttonListarTodo;
 
     //agregar en la vista tableColumn de fecha salida
     //tmb agregar datos del cliente, y la table clomun de cliente cambiar a rut o nombre o ambos
@@ -136,6 +137,10 @@ public class TallerController {
                 checkBoxesAbierto.setDisable(false);
             }
         });
+    }
+
+    public void listarTodo(){
+        cargarTabla();
     }
 
     @FXML

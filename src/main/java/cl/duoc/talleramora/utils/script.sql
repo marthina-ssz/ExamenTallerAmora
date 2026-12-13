@@ -23,6 +23,7 @@ CREATE TABLE taller_amora.zapato(
     estado VARCHAR(50) NOT NULL,
     tipo_zapato VARCHAR(50) NOT NULL,
 
+
     cm_altura INTEGER NULL,
     tiene_plataforma BOOLEAN NULL,
     es_abierto BOOLEAN NULL,
@@ -31,6 +32,7 @@ CREATE TABLE taller_amora.zapato(
     pisada VARCHAR(50) NULL,
 
     rut_cliente VARCHAR(13) NOT NULL,
+    precio INT NUll,
 
     CONSTRAINT zapato_cliente_fk FOREIGN KEY (rut_cliente) REFERENCES taller_amora.cliente(rut_cliente)
 );

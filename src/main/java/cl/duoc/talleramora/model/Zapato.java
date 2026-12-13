@@ -131,6 +131,10 @@ public abstract class Zapato implements Certificado{
         this.precio = precio;
     }
 
+    public String getRutCliente() {
+        return (cliente != null) ? cliente.getRutCliente() : "";
+    }
+
     @Override
     public String toString() {
         return "Zapato{" +

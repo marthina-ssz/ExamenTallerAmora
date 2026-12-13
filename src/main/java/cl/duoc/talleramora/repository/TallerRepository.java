@@ -21,7 +21,7 @@ public class TallerRepository {
         boolean resp = false;
         try {
             coneLocal = new Conexion().getCone();
-            String sqlCliente = "INSERT IGNORE INTO cliente (rut_cliente, p_nombre, p_apellido, s_apellido, telefono)" +
+            String sqlCliente = "INSERT IGNORE INTO cliente (rut_cliente, nombre, p_apellido, s_apellido, telefono)" +
                                 "VALUES (?,?,?,?,?)";
             PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
             psCliente.setString(1, z.getCliente().getRutCliente());
@@ -33,8 +33,8 @@ public class TallerRepository {
             psCliente.executeUpdate();
 
             String sql = "INSERT INTO zapato (talla, color, fecha_entrada, fecha_salida, tipo_dano, estado, tipo_zapato," +
-                        "cm_altura, tiene_plataforma, es_abierto, tipo_zapatilla, pisada, rut_cliente)" +
-                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                        "cm_altura, tiene_plataforma, es_abierto, tipo_zapatilla, pisada, rut_cliente, precio)" +
+                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setInt(1, z.getTalla());
             ps.setString(2, z.getColor());
@@ -60,6 +60,7 @@ public class TallerRepository {
             }
 
             ps.setString(13, z.getCliente().getRutCliente());
+            ps.setInt(14, (int) z.getPrecio());
 
             int i = ps.executeUpdate();
             if (i == 1) {
@@ -78,7 +79,7 @@ public class TallerRepository {
         boolean resp = false;
         try {
             coneLocal = new Conexion().getCone();
-            String sqlCliente = "UPDATE cliente SET p_nombre=?, p_apellido=?, s_apellido=?, telefono=?" +
+            String sqlCliente = "UPDATE cliente SET nombre=?, p_apellido=?, s_apellido=?, telefono=?" +
                                 "WHERE rut_cliente=?";
             PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
             psCliente.setString(1, z.getCliente().getNombre());
@@ -90,7 +91,7 @@ public class TallerRepository {
 
 
             String sql = "UPDATE zapato SET talla=?, color=?, fecha_entrada=?, fecha_salida=?, tipo_dano=?,estado=?, tipo_zapato=?," +
-                        "cm_altura=?, tiene_plataforma=?, es_abierto=?, tipo_zapatilla=?, pisada=?, rut_cliente=?" +
+                        "cm_altura=?, tiene_plataforma=?, es_abierto=?, tipo_zapatilla=?, pisada=?, rut_cliente=?, precio=?" +
                         "WHERE codigo=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setInt(1, z.getTalla());
@@ -117,7 +118,8 @@ public class TallerRepository {
             }
 
             ps.setString(13, z.getCliente().getRutCliente());
-            ps.setInt(14, z.getCodigo());
+            ps.setInt(14, (int) z.getPrecio());
+            ps.setInt(15, z.getCodigo());
 
             int i = ps.executeUpdate();
             if (i == 1) {
@@ -206,6 +208,9 @@ public class TallerRepository {
                     z = new Zapatilla(codigo,talla, color, fechaRecibido,fechaEntregado, tipoDano, estado, cliente, tipoZapato, pisada, tipoZapatilla);
 
                 }
+
+               int precio = rs.getInt(15);
+                z.setPrecio(precio);
                 zapatos.add(z);
             }
         }catch (Exception ex){
@@ -233,8 +238,9 @@ public class TallerRepository {
                 LocalDate fechaEntregado = (sqlSalida != null) ? sqlSalida.toLocalDate() : null;
                 String tipoDano = rs.getString(6);
                 String estado = rs.getString(7);
-
                 String rutCliente = rs.getString(14);
+
+                int precio = rs.getInt(15);
                 Cliente cliente = null;
                 String sqlCliente = "SELECT * FROM cliente WHERE rut_cliente=?";
                 PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
@@ -265,6 +271,8 @@ public class TallerRepository {
                     z = new Zapatilla(codigo,talla, color, fechaRecibido,fechaEntregado, tipoDano, estado, cliente, tipoZapato, pisada, tipoZapatilla);
 
                 }
+
+                z.setPrecio(precio);
             }
         }catch (Exception ex){
             System.err.println( ex.getMessage() );
@@ -273,7 +281,7 @@ public class TallerRepository {
         }return z;
     }
 
-    public int zapatosCliente (String rutCliente) throws SQLException{
+    public static int zapatosCliente(String rutCliente) throws SQLException{
         int total = 0;
         try {
             coneLocal = new Conexion().getCone();
@@ -293,7 +301,7 @@ public class TallerRepository {
         return total;
     }
 
-    public int zapatosSinEntregar(String tipoZapato) throws SQLException{
+    public static int zapatosSinEntregar(String tipoZapato) throws SQLException{
         int total=0;
         try {
             coneLocal = new Conexion().getCone();
@@ -323,13 +331,12 @@ public class TallerRepository {
             PreparedStatement ps = coneLocal.prepareStatement(sql);
 
             for (Zapato z : listaZapatos){
-                if(!z.getEstado().equals("Entregado")) {
-                    int precioFinal = (int) z.calcularPrecioFinal(cantSinEntregar);
-                    if (cantSinEntregar >= 3) {
-                        precioFinal = (int) (precioFinal * 0.90);
-                    }
+                double precioFinal = z.calcularPrecioFinal(cantSinEntregar);
+                if(!z.getEstado().equals("Entregado") && cantSinEntregar>=3) {
+                        precioFinal = precioFinal * 0.90;
 
-                    ps.setInt(1, precioFinal);
+
+                    ps.setDouble(1, precioFinal);
                     ps.setInt(2, z.getCodigo());
                     ps.executeUpdate();
                 }
@@ -390,6 +397,8 @@ public class TallerRepository {
                     String pisada = rs.getString(13);
                     z = new Zapatilla(codigo, talla, color, fechaRecibido, fechaEntregado, tipoDano, estado, cliente, tipoZapato, pisada, tipoZapatilla);
                 }
+                int precio = rs.getInt(15);
+                z.setPrecio(precio);
                 zapatos.add(z);
             }
         } catch (Exception ex) {

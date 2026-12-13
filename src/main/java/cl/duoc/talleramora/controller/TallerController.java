@@ -31,7 +31,6 @@ public class TallerController {
     public ComboBox<String> comboBoxEstado;
     public TableView<Zapato> tableViewZapato;
     public TableColumn<Zapato, Integer> tableColumnCodigo;
-    public TableColumn<Zapato, String> tableColumnCliente;
     public TableColumn<Zapato, LocalDate> tableColumnfechaIngreso;
     public TableColumn<Zapato, String> tableColumntipoDano;
     public TableColumn<Zapato, String> tableColumnDetalle;
@@ -70,7 +69,7 @@ public class TallerController {
     public void cargarTabla() {
         try {
             tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-            tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
+            tableColumnrutCliente.setCellValueFactory(new PropertyValueFactory<>("rutCliente"));
             tableColumnfechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaRecibido"));
             tableColumnfechaSalida.setCellValueFactory(new PropertyValueFactory<>("fechaSalida"));
             tableColumntipoDano.setCellValueFactory((new PropertyValueFactory<>("tipoDano")));
@@ -95,16 +94,37 @@ public class TallerController {
 
     @FXML
     public void limpiar() {
+        textFieldRut.clear();
+        textFieldnombre.clear();
+        textFieldprimerApellido.clear();
+        textFieldsegundoApellido.clear();
+        textFieldTelefono.clear();
         textCodigo.clear();
         textTalla.clear();
         textAltura.clear();
         datePickerfechaEntrada.setValue(null);
         datePickerfechaSalida.setValue(null);
+
+        comboBoxtipoDano.getSelectionModel().clearSelection();
         comboBoxtipoDano.setValue(null);
+        comboBoxtipoDano.setPromptText("Tipo de daño");
+
+        comboBoxPisada.getSelectionModel().clearSelection();
         comboBoxPisada.setValue(null);
+        comboBoxPisada.setPromptText("Tipo de pisada");
+
+        comboBoxtipoZapatilla.getSelectionModel().clearSelection();
         comboBoxtipoZapatilla.setValue(null);
+        comboBoxtipoZapatilla.setPromptText("Tipo de zapatilla");
+
+        comboBoxtipoZapato.getSelectionModel().clearSelection();
         comboBoxtipoZapato.setValue(null);
+        comboBoxtipoZapato.setPromptText("Tipo de Zapato");
+
+        comboBoxEstado.getSelectionModel().clearSelection();
         comboBoxEstado.setValue(null);
+        comboBoxEstado.setPromptText("Estado");
+
         checkBoxesAbierto.setSelected(false);
         checkBoxPlataforma.setSelected(false);
     }
@@ -164,19 +184,17 @@ public class TallerController {
     public void listarTodo(){
         cargarTabla();
     }
-    public void limpiar(){
-        limpiarFormulario();
-    }
 
     public void limpiarFormulario() {
+        limpiar();
     }
 
 
     @FXML
     public void agregarZapato() {
         try {
-            if (textCodigo.getText().isBlank() || textTalla.getText().isBlank() || textColor.getText().isBlank()
-                     || datePickerfechaEntrada.getValue() == null || datePickerfechaSalida.getValue() == null
+            if (textTalla.getText().isBlank() || textColor.getText().isBlank()
+                     || datePickerfechaEntrada.getValue() == null
                      || comboBoxtipoDano.getValue() == null || comboBoxEstado.getValue() == null
                      || comboBoxtipoZapato.getValue() == null
                      || textFieldRut.getText().isBlank() || textFieldnombre.getText().isBlank()
@@ -186,7 +204,6 @@ public class TallerController {
                 return;
             }
 
-            int codigo = Integer.parseInt(textCodigo.getText().trim());
             int talla = Integer.parseInt(textTalla.getText().trim());
             String color = textColor.getText().trim();
             LocalDate fechaRecibido = datePickerfechaEntrada.getValue();
@@ -196,10 +213,6 @@ public class TallerController {
             String estado = comboBoxEstado.getValue().toString();
             String tipoZapato = comboBoxtipoZapato.getValue().toString();
 
-            if (codigo <= 0) {
-                labelMensaje.setText("El codigo debe ser mayor a cero");
-                return;
-            }
             if (talla <= 0) {
                 labelMensaje.setText("La talla debe ser mayor a cero");
                 return;
@@ -212,10 +225,29 @@ public class TallerController {
             int telefono = Integer.parseInt(textFieldTelefono.getText().trim());
             Cliente cliente = new Cliente(rutCliente, nombreCliente, pApellido, sApellido, telefono);
 
+            if(!estado.equals("Entregado")){
+                int cantCliente = TallerRepository.zapatosCliente(rutCliente);
+                if(cantCliente >= 5){
+                    mostrarMensaje("Limite por cliente: Este cliente ya tiene 5 zapatos sin entregar en el taller");
+                    return;
+                }
+            }
+
+            int cantTipo = TallerRepository.zapatosSinEntregar(tipoZapato);
+            if(tipoZapato.equals("Tacon") && cantTipo>=15){
+                mostrarMensaje("Taller lleno: Ya hay 15 tacones sin entregar en el taller");
+                return;
+            }
+
+            if(tipoZapato.equals("Zapatilla") && cantTipo>= 20){
+                mostrarMensaje("Taller lleno: Ya hay 20 zapatillas sin entregar en el taller");
+                return;
+            }
+
             Zapato zapato;
             if (tipoZapato.equals("Tacon")) {
                 if (textAltura.getText().isBlank()) {
-                    labelMensaje.setText("Ingrese la altura en CENTRÍMETROS (cm)");
+                    labelMensaje.setText("Ingrese la altura en CENTÍMETROS (cm)");
                     return;
                 }
                 int cmAltura = Integer.parseInt(textAltura.getText().trim());
@@ -225,7 +257,7 @@ public class TallerController {
                     labelMensaje.setText("La altura debe ser mayor a cero");
                     return;
                 }
-                zapato = new Tacon(codigo, talla, color, fechaRecibido, fechaSalida, tipoDano,estado, cliente, tipoZapato, cmAltura, plataforma, abierto);
+                zapato = new Tacon(0, talla, color, fechaRecibido, fechaSalida, tipoDano,estado, cliente, tipoZapato, cmAltura, plataforma, abierto);
             }else if (tipoZapato.equals("Zapatilla")) {
                 if (comboBoxPisada.getValue() == null || comboBoxtipoZapatilla.getValue() == null) {
                     labelMensaje.setText("Seleccione el tipo de pisada y tipo de zapatilla");
@@ -233,7 +265,7 @@ public class TallerController {
                 }
                 String tipoPisada = comboBoxPisada.getValue().toString();
                 String subTipoZapatilla = comboBoxtipoZapatilla.getValue().toString();
-                zapato = new Zapatilla(codigo, talla, color, fechaRecibido, fechaSalida, tipoDano, estado, cliente, tipoZapato, tipoPisada, subTipoZapatilla);
+                zapato = new Zapatilla(0, talla, color, fechaRecibido, fechaSalida, tipoDano, estado, cliente, tipoZapato, tipoPisada, subTipoZapatilla);
             } else {
                 labelMensaje.setText("Tipo de zapato NO valido");
                 return;
@@ -241,11 +273,11 @@ public class TallerController {
 
             boolean resp = new TallerRepository().agregarZapato(zapato);
             if (resp) {
-                labelMensaje.setText("ZAPATO AGREGADO");
-                limpiar();
+                mostrarMensaje("ZAPATO AGREGADO");
+                limpiarFormulario();
                 cargarTabla();
             } else {
-                labelMensaje.setText("ZAPATO NO AGREGADO");
+                mostrarMensaje("ZAPATO NO AGREGADO");
             }
 
         }catch (NumberFormatException e) {
@@ -400,11 +432,11 @@ public class TallerController {
 
             boolean resp = new TallerRepository().modificarZapato(zapato);
             if (resp) {
-                labelMensaje.setText("ZAPATO MODIFICADO");
-                limpiar();
+                mostrarMensaje("ZAPATO MODIFICADO");
+                limpiarFormulario();
                 cargarTabla();
             } else {
-                labelMensaje.setText("ZAPATO NO MODIFICADO");
+                mostrarMensaje("ZAPATO NO MODIFICADO");
             }
 
         }catch (NumberFormatException e) {

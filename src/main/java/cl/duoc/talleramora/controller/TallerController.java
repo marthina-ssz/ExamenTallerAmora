@@ -63,6 +63,7 @@ public class TallerController {
     public Label labelColor;
     public TextField textColor;
     public Button buttonListarTodo;
+    public Label labeldatosZapato;
 
 
     public void cargarTabla() {

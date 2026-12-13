@@ -38,7 +38,7 @@
                   <Font name="Avenir Book" size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="textFieldRut" prefHeight="26.0" prefWidth="166.0">
+            <TextField fx:id="textFieldRut" prefHeight="26.0" prefWidth="166.0" promptText="XXXXXXXX-X">
                <font>
                   <Font name="Avenir Book" size="11.0" />
                </font></TextField>
@@ -73,7 +73,7 @@
                   <Font name="Avenir Book" size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="textFieldTelefono">
+            <TextField fx:id="textFieldTelefono" promptText="9XXXXXXXX">
                <font>
                   <Font name="Avenir Book" size="11.0" />
                </font></TextField>

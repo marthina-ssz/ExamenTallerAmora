@@ -13,16 +13,16 @@
             <Font name="Avenir Next Bold" size="28.0" />
          </font>
       </Label>
-      <TableView fx:id="tableViewZapato" layoutX="112.0" layoutY="397.0" prefHeight="222.0" prefWidth="776.0" style="-fx-background-color: #E3C4C8; -fx-background-radius: 15; -fx-border-radius: 15;">
+      <TableView fx:id="tableViewZapato" layoutX="58.0" layoutY="397.0" prefHeight="222.0" prefWidth="876.0" style="-fx-background-color: #E3C4C8; -fx-background-radius: 15; -fx-border-radius: 15;">
         <columns>
-          <TableColumn fx:id="tableColumnCodigo" prefWidth="57.0" style="-fx-background-color: #D4A5AC; " text="Codigo" />
-          <TableColumn fx:id="tableColumnrutCliente" prefWidth="137.0" style="-fx-background-color: #D4A5AC;" text="Rut cliente" />
-            <TableColumn fx:id="tableColumnDetalle" prefWidth="104.0" style="-fx-background-color: #D4A5AC;" text="Detalle" />
-            <TableColumn fx:id="tableColumnfechaIngreso" prefWidth="90.0" style="-fx-background-color: #D4A5AC;" text="Fecha ingreso" />
-            <TableColumn fx:id="tableColumnfechaSalida" prefWidth="102.0" style="-fx-background-color: #D4A5AC;" text="Fecha salida " />
-            <TableColumn fx:id="tableColumntipoDano" minWidth="0.0" prefWidth="92.0" style="-fx-background-color: #D4A5AC;" text="Tipo daño" />
-            <TableColumn fx:id="tableColumnEstado" prefWidth="97.0" style="-fx-background-color: #D4A5AC;" text="Estado" />
-            <TableColumn fx:id="tableColumnPrecio" prefWidth="95.0" style="-fx-background-color: #D4A5AC;" text="Precio" />
+          <TableColumn fx:id="tableColumnCodigo" prefWidth="51.60000991821289" style="-fx-background-color: #D4A5AC; " text="Codigo" />
+          <TableColumn fx:id="tableColumnrutCliente" prefWidth="118.0" style="-fx-background-color: #D4A5AC;" text="Rut cliente" />
+            <TableColumn fx:id="tableColumnDetalle" prefWidth="165.99998474121094" style="-fx-background-color: #D4A5AC;" text="Detalle" />
+            <TableColumn fx:id="tableColumnfechaIngreso" prefWidth="90.39996337890625" style="-fx-background-color: #D4A5AC;" text="Fecha ingreso" />
+            <TableColumn fx:id="tableColumnfechaSalida" prefWidth="116.0" style="-fx-background-color: #D4A5AC;" text="Fecha salida " />
+            <TableColumn fx:id="tableColumntipoDano" minWidth="0.0" prefWidth="87.0" style="-fx-background-color: #D4A5AC;" text="Tipo daño" />
+            <TableColumn fx:id="tableColumnEstado" prefWidth="111.20001220703125" style="-fx-background-color: #D4A5AC;" text="Estado" />
+            <TableColumn fx:id="tableColumnPrecio" prefWidth="137.4000244140625" style="-fx-background-color: #D4A5AC;" text="Precio" />
         </columns>
       </TableView>
       <TextField fx:id="textFieldBuscarZapato" layoutX="214.0" layoutY="360.0" prefHeight="26.0" prefWidth="350.0" promptText="Ingrese codigo o RUT para buscar" style="-fx-background-color: 7E9689; -fx-background-radius: 8; -fx-background-radius: 8;" />
@@ -85,7 +85,7 @@
          <image>
             <Image url="@zapato logo.png" />
          </image></ImageView>
-      <Button fx:id="buttonListarTodo" layoutX="670.0" layoutY="359.0" mnemonicParsing="false" onAction="#listarTodo" style="-fx-background-color: 7E9689; -fx-background-radius: 8; -fx-background-radius: 8;" text="Listar todo">
+      <Button fx:id="buttonListarTodo" layoutX="658.0" layoutY="358.0" mnemonicParsing="false" onAction="#listarTodo" style="-fx-background-color: 7E9689; -fx-background-radius: 8; -fx-background-radius: 8;" text="Listar todo">
          <font>
             <Font name="Avenir Next Bold" size="14.0" />
          </font></Button>
@@ -103,17 +103,20 @@
                <children>
                   <VBox prefHeight="100.0" prefWidth="129.0">
                      <children>
-                        <ComboBox fx:id="comboBoxtipoZapato" prefWidth="150.0" promptText="Tipo de zapato" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
+                        <Label fx:id="labelTipoZapato" text="Tipo de zapato" />
+                        <ComboBox fx:id="comboBoxtipoZapato" prefWidth="150.0" promptText="--" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
                      </children>
                   </VBox>
                   <VBox prefHeight="100.0" prefWidth="135.0">
                      <children>
-                        <ComboBox fx:id="comboBoxPisada" prefHeight="26.0" prefWidth="150.0" promptText="Tipo de pisada" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
+                        <Label fx:id="labelTipoPisada" disable="true" text="Tipo pisada" />
+                        <ComboBox fx:id="comboBoxPisada" disable="true" prefHeight="26.0" prefWidth="150.0" promptText="--" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
                      </children>
                   </VBox>
                   <VBox prefHeight="100.0" prefWidth="152.0">
                      <children>
-                        <ComboBox fx:id="comboBoxtipoZapatilla" prefHeight="26.0" prefWidth="139.0" promptText="Tipo de zapatilla" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
+                        <Label fx:id="labelTipoZapatilla" disable="true" text="Tipo de zapatilla" />
+                        <ComboBox fx:id="comboBoxtipoZapatilla" disable="true" prefHeight="26.0" prefWidth="139.0" promptText="--" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
                      </children>
                   </VBox>
                </children>
@@ -125,7 +128,7 @@
                <children>
                   <VBox prefHeight="79.0" prefWidth="129.0">
                      <children>
-                        <Label fx:id="labelcmdeAltura" prefHeight="36.0" prefWidth="86.0" text="cm de altura:">
+                        <Label fx:id="labelcmdeAltura" disable="true" prefHeight="36.0" prefWidth="86.0" text="cm de altura:">
                            <font>
                               <Font name="Avenir Book" size="14.0" />
                            </font>
@@ -133,7 +136,7 @@
                               <Insets left="3.0" />
                            </padding>
                         </Label>
-                        <TextField fx:id="textAltura" prefHeight="26.0" prefWidth="96.0">
+                        <TextField fx:id="textAltura" disable="true" prefHeight="26.0" prefWidth="96.0">
                            <font>
                               <Font name="Avenir Book" size="11.0" />
                            </font></TextField>
@@ -144,7 +147,7 @@
                   </VBox>
                   <VBox prefHeight="29.0" prefWidth="138.0">
                      <children>
-                        <CheckBox fx:id="checkBoxPlataforma" mnemonicParsing="false" prefHeight="75.0" prefWidth="137.0" style="-fx-background-radius: 8;" text="Tiene plataforma" textAlignment="JUSTIFY" wrapText="true">
+                        <CheckBox fx:id="checkBoxPlataforma" disable="true" mnemonicParsing="false" prefHeight="75.0" prefWidth="137.0" style="-fx-background-radius: 8;" text="Tiene plataforma" textAlignment="JUSTIFY" wrapText="true">
                            <font>
                               <Font name="Avenir Book" size="14.0" />
                            </font>
@@ -155,7 +158,7 @@
                      </children></VBox>
                   <VBox prefHeight="76.0" prefWidth="148.0">
                      <children>
-                        <CheckBox fx:id="checkBoxesAbierto" mnemonicParsing="false" prefHeight="73.0" prefWidth="131.0" text="Es abierto" textAlignment="JUSTIFY">
+                        <CheckBox fx:id="checkBoxesAbierto" disable="true" mnemonicParsing="false" prefHeight="73.0" prefWidth="131.0" text="Es abierto" textAlignment="JUSTIFY">
                            <font>
                               <Font name="Avenir Book" size="14.0" />
                            </font>
@@ -208,11 +211,11 @@
                   <Font name="Avenir Next Bold" size="16.0" />
                </font>
             </Label>
-            <Label fx:id="labelCodigo" prefHeight="17.0" prefWidth="56.0" text="Codigo:">
+            <Label fx:id="labelCodigo" disable="true" prefHeight="17.0" prefWidth="56.0" text="Codigo:">
                <font>
                   <Font name="Avenir Book" size="14.0" />
                </font></Label>
-            <TextField fx:id="textCodigo" prefHeight="24.0" prefWidth="256.0">
+            <TextField fx:id="textCodigo" disable="true" prefHeight="24.0" prefWidth="256.0">
                <font>
                   <Font name="Avenir Book" size="11.0" />
                </font>
@@ -275,11 +278,13 @@
                <children>
                   <VBox prefHeight="48.0" prefWidth="120.0">
                      <children>
-                        <ComboBox fx:id="comboBoxtipoDano" focusTraversable="false" prefHeight="26.0" prefWidth="132.0" promptText="Seleccione tipo de daño" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
+                        <Label fx:id="labelTipoDano" text="Tipo de daño" />
+                        <ComboBox fx:id="comboBoxtipoDano" focusTraversable="false" prefHeight="26.0" prefWidth="132.0" promptText="--" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
                      </children>
                   </VBox>
                   <VBox prefHeight="53.0" prefWidth="120.0">
                      <children>
+                        <Label fx:id="labelEstado" text="Estado" />
                         <ComboBox fx:id="comboBoxEstado" prefWidth="150.0" promptText="Estado" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
                      </children>
                   </VBox>
@@ -292,7 +297,7 @@
             <Font name="Avenir Next Bold" size="13.0" />
          </font>
       </Button>
-      <Label fx:id="labelMensaje" layoutX="513.0" layoutY="321.0" text="Mensaje ">
+      <Label fx:id="labelMensaje" layoutX="513.0" layoutY="321.0" text="-" textFill="RED">
          <font>
             <Font name="Avenir Next Bold" size="14.0" />
          </font>

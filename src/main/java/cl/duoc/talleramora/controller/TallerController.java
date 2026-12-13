@@ -64,6 +64,11 @@ public class TallerController {
     public TextField textColor;
     public Button buttonListarTodo;
     public Label labeldatosZapato;
+    public Label labelEstado;
+    public Label labelTipoDano;
+    public Label labelTipoZapatilla;
+    public Label labelTipoPisada;
+    public Label labelTipoZapato;
 
 
     public void cargarTabla() {
@@ -101,58 +106,53 @@ public class TallerController {
         textFieldTelefono.clear();
         textCodigo.clear();
         textTalla.clear();
+        textColor.clear();
         textAltura.clear();
         datePickerfechaEntrada.setValue(null);
         datePickerfechaSalida.setValue(null);
-
-        comboBoxtipoDano.getSelectionModel().clearSelection();
         comboBoxtipoDano.setValue(null);
-        comboBoxtipoDano.setPromptText("Tipo de daño");
-
-        comboBoxPisada.getSelectionModel().clearSelection();
         comboBoxPisada.setValue(null);
-        comboBoxPisada.setPromptText("Tipo de pisada");
-
-        comboBoxtipoZapatilla.getSelectionModel().clearSelection();
         comboBoxtipoZapatilla.setValue(null);
-        comboBoxtipoZapatilla.setPromptText("Tipo de zapatilla");
-
-        comboBoxtipoZapato.getSelectionModel().clearSelection();
         comboBoxtipoZapato.setValue(null);
-        comboBoxtipoZapato.setPromptText("Tipo de Zapato");
-
-        comboBoxEstado.getSelectionModel().clearSelection();
         comboBoxEstado.setValue(null);
-        comboBoxEstado.setPromptText("Estado");
-
         checkBoxesAbierto.setSelected(false);
         checkBoxPlataforma.setSelected(false);
+        labelMensaje.setText("-");
     }
 
     @FXML
     public void initialize() {
-        cargarTabla();
 
-        tableViewZapato.setRowFactory(tv -> new TableRow<Zapato>() {
+        tableColumnEstado.setCellFactory(col -> new TableCell<Zapato, String>() {
             @Override
-            protected void updateItem(Zapato zapato, boolean empty) {
-                super.updateItem(zapato, empty);
-
-                if(zapato == null || empty || zapato.getEstado() == null ){
+            protected void updateItem(String estado, boolean empty) {
+                super.updateItem(estado, empty);
+                if (empty || estado == null) {
+                    setText(null);
                     setStyle("");
-                } else if (zapato.getEstado().equals("Recibido")) {
-                    setStyle("-fx-background-color: #FFF3CD;");
-                } else if (zapato.getEstado().equals("En reparación")) {
-                    setStyle("-fx-background-color: #CCE5FF;");
-                } else if (zapato.getEstado().equals("Listo")) {
-                    setStyle("-fx-background-color: #D4EDDA;");
-                } else if (zapato.getEstado().equals("Entregado")) {
-                    setStyle("-fx-background-color: #E2E3E5;");
-                } else{
-                    setStyle("");
+                } else {
+                    setText(estado);
+                    switch (estado) {
+                        case "Recibido":
+                            setStyle("-fx-background-color: #FFF3CD; -fx-text-fill: black;");
+                            break;
+                        case "En reparación":
+                            setStyle("-fx-background-color: #CCE5FF; -fx-text-fill: black;");
+                            break;
+                        case "Listo":
+                            setStyle("-fx-background-color: #D4EDDA; -fx-text-fill: black;");
+                            break;
+                        case "Entregado":
+                            setStyle("-fx-background-color: #E2E3E5; -fx-text-fill: black;");
+                            break;
+                        default:
+                            setStyle("");
+                            break;
+                    }
                 }
             }
         });
+        cargarTabla();
         comboBoxEstado.getItems().addAll("Recibido", "En reparación", "Listo", "Entregado");
         comboBoxtipoZapatilla.getItems().addAll("Running", "Competición", "urbana");
         comboBoxPisada.getItems().addAll("Neutra", "De estabilidad", "Drop bajo");
@@ -162,7 +162,9 @@ public class TallerController {
         comboBoxtipoZapato.setOnAction(event -> {
             String tipoZapato = comboBoxtipoZapato.getValue();
             if ("Zapatilla".equals(tipoZapato)) {
+                labelTipoZapatilla.setDisable(false);
                 comboBoxtipoZapatilla.setDisable(false);
+                labelTipoPisada.setDisable(false);
                 comboBoxPisada.setDisable(false);
 
                 labelcmdeAltura.setDisable(true);
@@ -170,7 +172,9 @@ public class TallerController {
                 checkBoxPlataforma.setDisable(true);
                 checkBoxesAbierto.setDisable(true);
             } else {
+                labelTipoZapatilla.setDisable(true);
                 comboBoxtipoZapatilla.setDisable(true);
+                labelTipoPisada.setDisable(true);
                 comboBoxPisada.setDisable(true);
 
                 labelcmdeAltura.setDisable(false);
@@ -193,12 +197,8 @@ public class TallerController {
     @FXML
     public void agregarZapato() {
         try {
-            if (textTalla.getText().isBlank() || textColor.getText().isBlank()
-                     || datePickerfechaEntrada.getValue() == null
-                     || comboBoxtipoDano.getValue() == null || comboBoxEstado.getValue() == null
+            if (textFieldRut.getText().isBlank() ||comboBoxtipoDano.getValue() == null || comboBoxEstado.getValue() == null
                      || comboBoxtipoZapato.getValue() == null
-                     || textFieldRut.getText().isBlank() || textFieldnombre.getText().isBlank()
-                     || textFieldprimerApellido.getText().isBlank() || textFieldsegundoApellido.getText().isBlank()
                      || textFieldTelefono.getText().isBlank()) {
                 labelMensaje.setText("Complete todos los campos");
                 return;
@@ -273,6 +273,7 @@ public class TallerController {
 
             boolean resp = new TallerRepository().agregarZapato(zapato);
             if (resp) {
+                new TallerRepository().descuentoCliente(rutCliente);
                 mostrarMensaje("ZAPATO AGREGADO");
                 limpiarFormulario();
                 cargarTabla();
@@ -283,7 +284,7 @@ public class TallerController {
         }catch (NumberFormatException e) {
             labelMensaje.setText("Ingrese valores numéricos válidos");
         } catch (Exception exception) {
-            labelMensaje.setText(exception.getMessage());
+            mostrarMensaje(exception.getMessage());
         }
 
     }
@@ -291,21 +292,34 @@ public class TallerController {
     @FXML
     public void eliminarZapato() {
         try {
-            if (textCodigo.getText().isBlank()) {
-                labelMensaje.setText("Seleccione un zapato para eliminar");
+            Zapato seleccionado = tableViewZapato.getSelectionModel().getSelectedItem();
+            int codigo = 0;
+            String rutCliente = null;
+
+            if (seleccionado != null) {
+                codigo = seleccionado.getCodigo();
+                rutCliente = seleccionado.getRutCliente();
+            } else if (!textCodigo.getText().isBlank()) {
+                codigo = Integer.parseInt(textCodigo.getText().trim());
+                Zapato z = new TallerRepository().obtenerZapato(codigo);
+                if (z != null) {
+                    rutCliente = z.getRutCliente();
+                }
+            } else {
+                mostrarMensaje("Seleccione un zapato de la tabla o busque un código para eliminar");
                 return;
             }
 
-            int codigo = tableViewZapato.getSelectionModel().getSelectedItem().getCodigo();
-
             if (codigo <= 0) {
-                labelMensaje.setText("Codigo no válido");
+                mostrarMensaje("Código no válido");
                 return;
-
             }
 
             boolean resp = new TallerRepository().eliminarZapato(codigo);
             if (resp) {
+                if (rutCliente != null && !rutCliente.isBlank()) {
+                    new TallerRepository().descuentoCliente(rutCliente);
+                }
                 mostrarMensaje("ZAPATO ELIMINADO");
                 limpiar();
                 cargarTabla();
@@ -314,11 +328,10 @@ public class TallerController {
             }
 
         } catch (NumberFormatException e) {
-            labelMensaje.setText("Codigo no válido");
+            mostrarMensaje("Código no válido");
         } catch (Exception exception) {
-            labelMensaje.setText(exception.getMessage());
+            mostrarMensaje(exception.getMessage() != null ? exception.getMessage() : "Error al eliminar el zapato");
         }
-
     }
 
     @FXML
@@ -378,7 +391,7 @@ public class TallerController {
     public void modificarZapato() {
         try {
             if (textCodigo.getText().isBlank() || textTalla.getText().isBlank() || textColor.getText().isBlank()
-                    || datePickerfechaEntrada.getValue() == null || datePickerfechaSalida.getValue() == null
+                    || datePickerfechaEntrada.getValue() == null
                     || comboBoxtipoDano.getValue() == null || comboBoxEstado.getValue() == null || comboBoxtipoZapato.getValue() == null) {
                 labelMensaje.setText("Complete los campos");
                 return;
@@ -432,6 +445,7 @@ public class TallerController {
 
             boolean resp = new TallerRepository().modificarZapato(zapato);
             if (resp) {
+                new TallerRepository().descuentoCliente(rutCliente);
                 mostrarMensaje("ZAPATO MODIFICADO");
                 limpiarFormulario();
                 cargarTabla();

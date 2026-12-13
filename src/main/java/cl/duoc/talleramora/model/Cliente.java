@@ -13,9 +13,9 @@ public class Cliente {
 
     public Cliente(String rutCliente, String nombre, String pApellido, String sApellido, int telefono) {
         this.rutCliente = rutCliente;
-        Nombre = nombre;
-        this.pApellido = pApellido;
-        this.sApellido = sApellido;
+        setNombre(nombre);
+        setpApellido(pApellido);
+        setsApellido(sApellido);
         this.telefono = telefono;
     }
 
@@ -23,7 +23,7 @@ public class Cliente {
         return rutCliente;
     }
 
-    public void setRut(String rutCliente) {
+    public void setRutCliente(String rutCliente) {
         this.rutCliente = rutCliente;
     }
 
@@ -32,7 +32,11 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
-        Nombre = nombre;
+        if(nombre==null || nombre.isBlank()){
+            throw new IllegalArgumentException("Nombre no puede quedar vacío ni nulo");
+        }else {
+            this.Nombre = nombre;
+        }
     }
 
     public String getpApellido() {
@@ -40,7 +44,11 @@ public class Cliente {
     }
 
     public void setpApellido(String pApellido) {
-        this.pApellido = pApellido;
+        if(pApellido==null || pApellido.isBlank()){
+            throw new IllegalArgumentException("El primer apellido no puede quedar vacío ni nulo");
+        }else {
+            this.pApellido = pApellido;
+        }
     }
 
     public String getsApellido() {
@@ -48,7 +56,11 @@ public class Cliente {
     }
 
     public void setsApellido(String sApellido) {
-        this.sApellido = sApellido;
+        if(sApellido==null || sApellido.isBlank()){
+            throw new IllegalArgumentException("El segundo nombre no puede quedar vacío ni nulo");
+        }else {
+            this.sApellido = sApellido;
+        }
     }
 
     public int getTelefono() {

@@ -32,7 +32,7 @@ CREATE TABLE taller_amora.zapato(
     pisada VARCHAR(50) NULL,
 
     rut_cliente VARCHAR(13) NOT NULL,
-    precio INT NUll,
+    precio DOUBLE NUll,
 
     CONSTRAINT zapato_cliente_fk FOREIGN KEY (rut_cliente) REFERENCES taller_amora.cliente(rut_cliente)
 );

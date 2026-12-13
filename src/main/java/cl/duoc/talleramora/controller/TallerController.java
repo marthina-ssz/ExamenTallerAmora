@@ -168,6 +168,9 @@ public class TallerController {
         limpiarFormulario();
     }
 
+    public void limpiarFormulario() {
+    }
+
 
     @FXML
     public void agregarZapato() {

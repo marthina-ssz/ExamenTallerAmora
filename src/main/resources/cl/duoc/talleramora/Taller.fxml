@@ -198,7 +198,7 @@
          <padding>
             <Insets bottom="5.0" left="6.0" top="5.0" />
          </padding></VBox>
-      <VBox layoutX="232.0" layoutY="72.0" prefHeight="267.0" prefWidth="268.0" spacing="1.0" style="-fx-background-color: #F3E7DF; -fx-border-radius: 16; -fx-background-color: #F3E7DF; -fx-background-radius: 16;">
+      <VBox layoutX="232.0" layoutY="72.0" prefHeight="248.0" prefWidth="268.0" spacing="1.0" style="-fx-background-color: #F3E7DF; -fx-border-radius: 16; -fx-background-color: #F3E7DF; -fx-background-radius: 16;">
          <padding>
             <Insets bottom="5.0" left="6.0" right="6.0" top="5.0" />
          </padding>
@@ -280,16 +280,11 @@
                   </VBox>
                   <VBox prefHeight="53.0" prefWidth="120.0">
                      <children>
-                        <ComboBox fx:id="comboBoxEstadao" prefWidth="150.0" promptText="Estado" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
+                        <ComboBox fx:id="comboBoxEstado" prefWidth="150.0" promptText="Estado" style="-fx-background-color: #E8D5C8; -fx-background-radius: 8; -fx-background-radius: 8;" />
                      </children>
                   </VBox>
                </children>
             </HBox>
-            <Label fx:id="labelMensaje" text="Mensaje ">
-               <font>
-                  <Font name="Avenir Book" size="14.0" />
-               </font>
-            </Label>
          </children>
       </VBox>
       <Button fx:id="buttonBuscar" layoutX="590.0" layoutY="359.0" mnemonicParsing="false" onAction="#buscarZapato" style="-fx-background-color: 7E9689; -fx-background-radius: 8; -fx-background-radius: 8;" text="Buscar">
@@ -297,5 +292,10 @@
             <Font name="Avenir Next Bold" size="13.0" />
          </font>
       </Button>
+      <Label fx:id="labelMensaje" layoutX="513.0" layoutY="321.0" text="Mensaje ">
+         <font>
+            <Font name="Avenir Next Bold" size="14.0" />
+         </font>
+      </Label>
    </children>
 </Pane>

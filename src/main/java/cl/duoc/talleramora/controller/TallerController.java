@@ -164,9 +164,92 @@ public class TallerController {
     public void listarTodo(){
         cargarTabla();
     }
+    public void limpiar(){
+        limpiarFormulario();
+    }
+
 
     @FXML
     public void agregarZapato() {
+        try {
+            if (textCodigo.getText().isBlank() || textTalla.getText().isBlank() || textColor.getText().isBlank()
+                     || datePickerfechaEntrada.getValue() == null || datePickerfechaSalida.getValue() == null
+                     || comboBoxtipoDano.getValue() == null || comboBoxEstado.getValue() == null
+                     || comboBoxtipoZapato.getValue() == null
+                     || textFieldRut.getText().isBlank() || textFieldnombre.getText().isBlank()
+                     || textFieldprimerApellido.getText().isBlank() || textFieldsegundoApellido.getText().isBlank()
+                     || textFieldTelefono.getText().isBlank()) {
+                labelMensaje.setText("Complete todos los campos");
+                return;
+            }
+
+            int codigo = Integer.parseInt(textCodigo.getText().trim());
+            int talla = Integer.parseInt(textTalla.getText().trim());
+            String color = textColor.getText().trim();
+            LocalDate fechaRecibido = datePickerfechaEntrada.getValue();
+            LocalDate fechaSalida = datePickerfechaSalida.getValue();
+
+            String tipoDano = comboBoxtipoDano.getValue().toString();
+            String estado = comboBoxEstado.getValue().toString();
+            String tipoZapato = comboBoxtipoZapato.getValue().toString();
+
+            if (codigo <= 0) {
+                labelMensaje.setText("El codigo debe ser mayor a cero");
+                return;
+            }
+            if (talla <= 0) {
+                labelMensaje.setText("La talla debe ser mayor a cero");
+                return;
+            }
+
+            String rutCliente = textFieldRut.getText().trim();
+            String nombreCliente = textFieldnombre.getText().trim();
+            String pApellido = textFieldprimerApellido.getText().trim();
+            String sApellido = textFieldsegundoApellido.getText().trim();
+            int telefono = Integer.parseInt(textFieldTelefono.getText().trim());
+            Cliente cliente = new Cliente(rutCliente, nombreCliente, pApellido, sApellido, telefono);
+
+            Zapato zapato;
+            if (tipoZapato.equals("Tacon")) {
+                if (textAltura.getText().isBlank()) {
+                    labelMensaje.setText("Ingrese la altura en CENTRÍMETROS (cm)");
+                    return;
+                }
+                int cmAltura = Integer.parseInt(textAltura.getText().trim());
+                boolean abierto = checkBoxesAbierto.isSelected();
+                boolean plataforma = checkBoxPlataforma.isSelected();
+                if (cmAltura <= 0) {
+                    labelMensaje.setText("La altura debe ser mayor a cero");
+                    return;
+                }
+                zapato = new Tacon(codigo, talla, color, fechaRecibido, fechaSalida, tipoDano,estado, cliente, tipoZapato, cmAltura, plataforma, abierto);
+            }else if (tipoZapato.equals("Zapatilla")) {
+                if (comboBoxPisada.getValue() == null || comboBoxtipoZapatilla.getValue() == null) {
+                    labelMensaje.setText("Seleccione el tipo de pisada y tipo de zapatilla");
+                    return;
+                }
+                String tipoPisada = comboBoxPisada.getValue().toString();
+                String subTipoZapatilla = comboBoxtipoZapatilla.getValue().toString();
+                zapato = new Zapatilla(codigo, talla, color, fechaRecibido, fechaSalida, tipoDano, estado, cliente, tipoZapato, tipoPisada, subTipoZapatilla);
+            } else {
+                labelMensaje.setText("Tipo de zapato NO valido");
+                return;
+            }
+
+            boolean resp = new TallerRepository().agregarZapato(zapato);
+            if (resp) {
+                labelMensaje.setText("ZAPATO AGREGADO");
+                limpiar();
+                cargarTabla();
+            } else {
+                labelMensaje.setText("ZAPATO NO AGREGADO");
+            }
+
+        }catch (NumberFormatException e) {
+            labelMensaje.setText("Ingrese valores numéricos válidos");
+        } catch (Exception exception) {
+            labelMensaje.setText(exception.getMessage());
+        }
 
     }
 
@@ -210,12 +293,11 @@ public class TallerController {
             labelMensaje.setText("Ingrese un codigo o RUT para buscar");
             return;
         }
-
         try {
             if (buscar.contains("-")) {
-                ArrayList<Zapato> lista = new TallerRepository().obtenerZapatos(buscar);
+                ArrayList<Zapato> lista = TallerRepository.obtenerZapatos(buscar);
                 if (lista.isEmpty()) {
-                    mostrarMensaje("No se encontraron zapatos de ese RUT");
+                    mostrarMensaje("No se encontraron zapatos con ese RUT");
                     return;
                 }
                 tableViewZapato.setItems(FXCollections.observableArrayList(lista));

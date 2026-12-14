@@ -275,6 +275,7 @@ public class TallerController {
             if (resp) {
                 new TallerRepository().descuentoCliente(rutCliente);
                 mostrarMensaje("ZAPATO AGREGADO");
+                mostrarMensaje(zapato.ingresoReparacion());
                 limpiarFormulario();
                 cargarTabla();
             } else {
@@ -446,7 +447,11 @@ public class TallerController {
             boolean resp = new TallerRepository().modificarZapato(zapato);
             if (resp) {
                 new TallerRepository().descuentoCliente(rutCliente);
-                mostrarMensaje("ZAPATO MODIFICADO");
+                if("Entregado".equals(estado)){
+                    mostrarMensaje("Zapato entregado " + zapato.certificadoEntrega());
+                }else {
+                    mostrarMensaje("ZAPATO MODIFICADO");
+                }
                 limpiarFormulario();
                 cargarTabla();
             } else {
